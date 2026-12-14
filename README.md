@@ -51,7 +51,21 @@ For simulator-only testing without physical hardware:
 ./start.sh --no-wedo --device cpu
 ```
 
-### 3. Run Self-Tests
+### 3. Stream Video from Any Phone (Android, iPhone, or USB Webcam)
+
+You can mount **any smartphone** (Android or iPhone) on your rover as a wireless Wi-Fi POV camera, or use a USB/laptop webcam. Click **Cameras** inside AI-Rover Studio (or edit `config.yaml`) and paste the stream source:
+
+- **Android — IP Webcam (Google Play, Recommended) or DroidCam:**
+  1. Connect the phone to the same Wi-Fi network as your Ubuntu PC.
+  2. Open **IP Webcam** → set video resolution to **640×480** (for lowest latency) → tap **Start server**.
+  3. Enter the shown IP & port (e.g. `192.168.1.105:8080` or `http://192.168.1.105:8080/video`) as **Camera 1** in Studio.
+- **iPhone / iPad (iOS) — IP Camera Lite or DroidCam (App Store):**
+  1. Open the app on your iPhone (same Wi-Fi) and turn on the HTTP/MJPEG stream server.
+  2. Copy the MJPEG stream URL shown in the app (e.g. `http://192.168.1.106:8081/video` or `192.168.1.106:8081`) into **Camera 1** or **Camera 2**.
+- **USB / Built-in PC Webcam:** enter `0` (or `1` for a second USB camera).
+- **Dual-Camera Missions:** connect two phones at the same time (e.g. **Cam 1** mounted on the rover + **Cam 2** watching a finish gate or second room) and rotate/flip either stream in 1 click.
+
+### 4. Run Self-Tests
 ```bash
 ./.venv/bin/python -m tools.test_gamepad
 ```
