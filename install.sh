@@ -3,11 +3,11 @@
 # install.sh — Turnkey setup for AI-Rover Studio (Ubuntu)
 #
 # Usage:
-#   ./install.sh                   — auto-detect GPU (CPU-only PyTorch if no NVIDIA GPU)
-#   ./install.sh --cpu             — force lightweight CPU-only PyTorch (~200 MB, no CUDA)
-#   ./install.sh --cuda            — force CUDA PyTorch (~3.5 GB, NVIDIA GPUs only)
+#   ./install.sh                   — install lightweight CPU-only PyTorch (~200 MB, fast, no CUDA bloat)
+#   ./install.sh --cpu             — same explicit CPU-only PyTorch (~200 MB)
+#   ./install.sh --cuda            — opt-in CUDA PyTorch (~3.5 GB, NVIDIA GPUs only)
 #   ./install.sh --bundle-usb      — download lightweight CPU-only wheels into ./wheels/
-#                                    for 100% offline USB install on a non-CUDA PC
+#                                    for 100% offline USB install
 #   ./install.sh --bundle-usb --cuda — same, but bundling CUDA wheels
 # ==============================================================================
 set -euo pipefail
@@ -23,7 +23,7 @@ MOBILENET_URL="https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.p
 TORCH_CPU_INDEX="https://download.pytorch.org/whl/cpu"
 
 BUNDLE_USB=false
-TORCH_MODE="auto"  # auto | cpu | cuda
+TORCH_MODE="cpu"  # default to lightweight CPU PyTorch (~200 MB); use --cuda to opt in to CUDA (~3.5 GB)
 
 for arg in "$@"; do
   case "${arg}" in
@@ -37,18 +37,6 @@ for arg in "$@"; do
       ;;
   esac
 done
-
-# Detect whether this machine has an NVIDIA GPU (unless overridden)
-if [[ "${TORCH_MODE}" == "auto" ]]; then
-  if [[ "${BUNDLE_USB}" == "true" ]]; then
-    # USB bundles default to lightweight CPU-only wheels for portability to non-CUDA PCs
-    TORCH_MODE="cpu"
-  elif command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then
-    TORCH_MODE="cuda"
-  else
-    TORCH_MODE="cpu"
-  fi
-fi
 
 echo "============================================================"
 echo "  AI-Rover LEGO WeDo 2.0 — Environment Setup (Ubuntu)"
@@ -137,9 +125,9 @@ python -m pip install --upgrade pip setuptools wheel
 install_online() {
   if [[ "${TORCH_MODE}" == "cpu" ]]; then
     echo "  Installing lightweight CPU-only PyTorch (no CUDA bloat)..."
-    pip install --index-url "${TORCH_CPU_INDEX}" torch torchvision
+    pip install --no-cache-dir --index-url "${TORCH_CPU_INDEX}" torch torchvision
   fi
-  pip install -r "${PROJECT_DIR}/requirements.txt"
+  pip install --no-cache-dir -r "${PROJECT_DIR}/requirements.txt"
 }
 
 # 3. Install Python dependencies (offline wheels/ cache if available, else online)

@@ -240,7 +240,7 @@ class LinuxGamepadMonitor:
         speed_cap = self._speed_gear
         turbo_active = False
 
-        # GTA V / NFS analog triggers drive directly from 22..100%
+        # Racing-style analog triggers drive directly from 22..100%
         if self._trigger_drive_active_locked("rt_btn") and rt > 0:
             rt_cap = min(100, int(round(22.0 + 78.0 * (rt / 100.0))))
             speed_cap = max(speed_cap, rt_cap)
@@ -263,7 +263,7 @@ class LinuxGamepadMonitor:
         return speed_cap, turbo_active
 
     def _trigger_drive_active_locked(self, trig_btn: str) -> bool:
-        """Use RT/LT as GTA-style analog Gas/Reverse unless explicitly mapped to another non-drive action."""
+        """Use RT/LT as racing-style analog Gas/Reverse unless explicitly mapped to another non-drive action."""
         drive_like = {"", "turbo", "forward", "backward"}
         for act, bound in self._button_map.items():
             if bound == trig_btn and act not in drive_like:
@@ -336,7 +336,7 @@ class LinuxGamepadMonitor:
             return ev
 
     def compute_drive(self) -> Tuple[bool, int, int]:
-        """Compute proportional GTA/NFS-style trigger + steering (left, right) powers (-100..100).
+        """Compute proportional racing-game style trigger + steering (left, right) powers (-100..100).
 
         - RT (Right Trigger) = Smooth analog forward gas (22%..100%)
         - LT (Left Trigger)  = Smooth analog reverse/brake (-22%..-100%)
@@ -368,7 +368,7 @@ class LinuxGamepadMonitor:
             if self._is_btn_held_locked(self._button_map.get("backward", "dpad_down")):
                 dy -= 1
 
-            # GTA V / NFS triggers: analog Gas (RT) and Reverse/Brake (LT)
+            # Racing-style triggers: analog Gas (RT) and Reverse/Brake (LT)
             rt = _trigger_percent(self._axes.get(5, -32767)) if self._trigger_drive_active_locked("rt_btn") else 0
             lt = _trigger_percent(self._axes.get(2, -32767)) if self._trigger_drive_active_locked("lt_btn") else 0
             trig_fwd = ((22.0 + 78.0 * (rt / 100.0)) / 100.0) if rt > 0 else 0.0
@@ -400,7 +400,7 @@ class LinuxGamepadMonitor:
             else:
                 return False, 0, 0
 
-            # Smooth GTA/car differential steering while moving forward or backward
+            # Smooth arcade car differential steering while moving forward or backward
             abs_t = min(1.0, abs(throttle))
             sign_t = 1.0 if throttle >= 0 else -1.0
             if steer == 0.0:

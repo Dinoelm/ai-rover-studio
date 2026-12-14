@@ -17,7 +17,7 @@ An offline-ready, STEM-friendly AI robotics platform for **Ubuntu Linux**. Turn 
 - **Universal Multi-Robot Hardware Drivers (`src/drivers/`)**:
   - **Simultaneous Robot 1 + Robot 2 slots** (`tank` or `single_diff` chassis modes, live motor inversion & port swapping).
   - Supports **WeDo 2.0 SmartHub** (including direct ATT/L2CAP `gatttool` transport for compatible BLE clones), **LEGO Powered Up / LWP3.0**, **SPIKE USB**, **generic BLE UART (HM-10 / ESP32 / NUS)**, **USB Serial** (`firmware/universal_rover_arduino`), **Raspberry Pi Wi-Fi / GPIO** (`firmware/raspberry_pi_rover`), and a **Virtual Simulator** (`--no-wedo`).
-- **GTA V / Need for Speed Gamepad Controls (`src/gamepad.py`)**:
+- **Racing-Game Style Gamepad Controls (`src/gamepad.py`)**:
   - Plug-and-play Xbox 360 / USB / Bluetooth gamepad support (`/dev/input/js*`):
     - **`RT`** = Analog Forward Gas (`22%..100%`)
     - **`LT`** = Analog Reverse / Brake (`-22%..-100%`)
@@ -33,11 +33,11 @@ An offline-ready, STEM-friendly AI robotics platform for **Ubuntu Linux**. Turn 
 
 ### 1. Clone & install dependencies
 ```bash
-git clone https://github.com/<your-username>/ai-rover-studio.git
+git clone https://github.com/Dinoelm/ai-rover-studio.git
 cd ai-rover-studio
-./install.sh          # Auto-detects GPU or CPU
-# Or explicitly for machines without CUDA:
-./install.sh --cpu
+./install.sh          # Fast lightweight CPU PyTorch (~200 MB, runs YOLO11n at 320px smoothly)
+# Optional (NVIDIA GPU acceleration only, ~3.5 GB):
+# ./install.sh --cuda
 ```
 
 ### 2. Run AI-Rover Studio
@@ -71,7 +71,7 @@ ai-rover-studio/
 │   ├── main.py              # Async orchestrator, HTTP/WS API, telemetry loop
 │   ├── vision.py            # YOLO11n, QR decoder, color probe
 │   ├── custom_ai.py         # MobileNetV3 few-shot custom object trainer
-│   ├── gamepad.py           # /dev/input/js* GTA/NFS driving + sysfs battery monitor
+│   ├── gamepad.py           # /dev/input/js* racing-style driving + sysfs battery monitor
 │   ├── bridge.py            # Local HTTP + WebSocket bridge
 │   └── drivers/             # WeDo 2.0 (Bleak + gatttool), Powered Up, BLE UART, Serial, RPi, Sim
 ├── editor/                  # Local Blockly Studio UI, monochrome SVG icon sprite, Phone Speaker

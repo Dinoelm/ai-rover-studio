@@ -125,7 +125,7 @@ def test_all_drive_and_speed_commands() -> None:
         assert mon.snapshot()["speed"] == exp, f"Expected LB speed {exp}, got {mon.snapshot()['speed']}"
     mon.set_speed_gear(55)
 
-    # 6. GTA V / Need for Speed Trigger Driving: RT = Gas (alone!), LT = Brake/Reverse (alone!), L-Stick/D-Pad = Steer!
+    # 6. Racing-Game Style Trigger Driving: RT = Gas (alone!), LT = Brake/Reverse (alone!), L-Stick/D-Pad = Steer!
     # 6a. Pull RT alone (no D-pad Up held!) -> rover moves straight forward proportionally
     mon.process_js_event(JS_EVENT_AXIS, 5, 0)  # ~50% RT pull -> ~61% forward
     active, l_rt_mid, r_rt_mid = mon.compute_drive()
@@ -135,7 +135,7 @@ def test_all_drive_and_speed_commands() -> None:
     assert mon.compute_drive() == (True, 100, 100), mon.compute_drive()
     assert mon.snapshot()["effective_speed"] == 100
 
-    # 6b. Steering WHILE holding RT gas (GTA V style!)
+    # 6b. Steering WHILE holding RT gas (racing-style arcade steering!)
     mon.process_js_event(JS_EVENT_AXIS, 0, 19660)  # ~50% Left Stick right
     active, l_curve, r_curve = mon.compute_drive()
     assert active and l_curve == 100 and 5 <= r_curve <= 45, (l_curve, r_curve)
