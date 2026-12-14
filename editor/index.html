@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Rover Studio — Visual Block Robotics &amp; Teachable AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='%23FFD500'/><text x='18' y='24' font-family='sans-serif' font-weight='900' font-size='15' text-anchor='middle' fill='%231B2432'>AI</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Unified Monochrome SVG Icon Sprite (Lucide-style, 100% offline, inherits currentColor) -->
+  <svg id="ui-icon-sprite" hidden aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="ico-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="ico-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
+      <symbol id="ico-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="ico-seed" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+      <symbol id="ico-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-power" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></symbol>
+      <symbol id="ico-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="ico-rot-l" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="ico-rot-r" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="ico-flip-h" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 6h18"/><path d="m7 22-4-4 4-4"/><path d="M21 18H3"/></symbol>
+      <symbol id="ico-flip-v" viewBox="0 0 24 24"><path d="m2 7 4-4 4 4"/><path d="M6 21V3"/><path d="m22 17-4 4-4-4"/><path d="M18 3v18"/></symbol>
+      <symbol id="ico-pip" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="10" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+      <symbol id="ico-wide" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></symbol>
+      <symbol id="ico-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+      <symbol id="ico-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+      <symbol id="ico-ruler" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></symbol>
+      <symbol id="ico-tilt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+      <symbol id="ico-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".9" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.31-.44-.73-.44-1.18a1.65 1.65 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+      <symbol id="ico-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></symbol>
+      <symbol id="ico-gamepad" viewBox="0 0 24 24"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.56L2 14.5a3.5 3.5 0 0 0 6.13 2.52L9.5 15h5l1.37 2.02A3.5 3.5 0 0 0 22 14.5l-.7-5.94A4 4 0 0 0 17.32 5z"/></symbol>
+      <symbol id="ico-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+      <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+      <symbol id="ico-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="ico-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+      <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="ico-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+      <symbol id="ico-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    </defs>
+  </svg>
+  <!-- Visual Block Robotics Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <span class="stud"></span><span class="stud"></span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">AI-ROVER <span class="brand-accent">STUDIO</span></span>
+        <span class="brand-sub">Universal Robotics • Word Blocks + Teachable AI</span>
+      </div>
+    </div>
+
+    <div class="mission-bar">
+      <label class="mission-picker" for="mission-select">
+        <span>Lesson</span>
+        <select id="mission-select" aria-label="Choose starter mission">
+          <option value="mission1_stop">1. The STOP Sign</option>
+          <option value="mission2_qr_track">2. QR Road Track</option>
+          <option value="mission3_autopilot">3. Ball / Cat Autopilot</option>
+          <option value="mission3_pro">3 PRO. Smooth Steering</option>
+          <option value="mission4_guard">4. Guard Rover (Sound + Alarm)</option>
+          <option value="mission5_teach_ai">5. Friend or Foe (Custom AI)</option>
+          <option value="mission6_dual_cam">6. Dual-Cam Relay (Cam 1 vs Cam 2)</option>
+          <option value="mission7_mess_inspector">7. Room Mess Inspector (Auto-Photo!)</option>
+        </select>
+      </label>
+      <button id="btn-load-mission" class="btn btn-primary" type="button" title="Load selected mission">
+        Load
+      </button>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <button id="btn-teach-ai" class="btn btn-teach" type="button" title="Teach your rover to recognize your cat, toys, or custom signs!">
+        <svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Teach AI <span id="teach-badge" class="mini-badge">0</span>
+      </button>
+      <button id="btn-sounds" class="btn btn-sounds" type="button" title="Record your own voice, upload MP3/WAV, or test sirens, fart, owl, cartoon voices & Rajesh!">
+        <svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Sounds <span id="sounds-badge" class="mini-badge">0</span>
+      </button>
+      <button id="btn-photos" class="btn btn-photos" type="button" title="View dated evidence photos captured by your rover!">
+        <svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg> Photos <span id="photos-badge" class="mini-badge">0</span>
+      </button>
+      <button id="btn-code-view" class="btn btn-light" type="button" title="See the real code behind your Scratch blocks">
+        &lt;/&gt; Code
+      </button>
+
+      <div class="palette-mode-switch" role="group" aria-label="Block complexity level" title="Switch between Starter (kid-friendly essentials) and Pro (all math, variables & dual-robot blocks)">
+        <button id="btn-mode-starter" class="palette-mode-btn" data-palette-mode="starter" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-seed"></use></svg> Starter</button>
+        <button id="btn-mode-pro" class="palette-mode-btn active" data-palette-mode="pro" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rocket"></use></svg> Pro</button>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <button id="btn-save" class="btn btn-light" type="button" title="Save blocks to a .json file">
+        Save
+      </button>
+      <button id="btn-open" class="btn btn-light" type="button" title="Open a saved .json program">
+        Open
+      </button>
+      <input id="file-input" type="file" accept=".json" hidden />
+      <button id="btn-clear" class="btn btn-light" type="button" title="Clear workspace">
+        Clear
+      </button>
+    </div>
+
+    <!-- Clickable Hub, Heart Battery & Gamepad Power Pills -->
+    <div class="status-pills">
+      <span id="pill-bridge" class="pill pill-warn" title="WebSocket Bridge status">
+        <span class="dot"></span>Bridge
+      </span>
+      <button id="pill-wedo" class="pill pill-hub pill-clickable" type="button" title="Click to switch robot hardware (WeDo, SPIKE, Powered Up, Chinese BLE, Arduino, Wi-Fi)">
+        <span class="hub-icon" aria-hidden="true"></span>
+        <span id="pill-wedo-text">Robot: Scanning</span>
+        <span aria-hidden="true">&#9662;</span>
+      </button>
+      <button id="pill-lego-heart" class="pill pill-heart pill-clickable" type="button" title="LEGO SmartHub Heart & Battery status (click to configure Hub)">
+        <svg class="heart-svg" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 14.2S2 10.3 2 5.6C2 3.5 3.6 2 5.5 2c1.1 0 2 .6 2.5 1.5C8.5 2.6 9.4 2 10.5 2 12.4 2 14 3.5 14 5.6c0 4.7-6 8.6-6 8.6z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle id="lego-heart-core" cx="8" cy="7.5" r="2.6" fill="#94a3b8"/>
+        </svg>
+        <svg class="bat-svg" viewBox="0 0 22 12" aria-hidden="true">
+          <rect x="1" y="1" width="17" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="18.5" y="3.5" width="2.2" height="5" rx="0.8" fill="currentColor"/>
+          <rect id="lego-bat-fill" class="bat-fill" x="2.8" y="2.8" width="13.4" height="6.4" rx="1"/>
+        </svg>
+        <span id="lego-bat-text">--</span>
+      </button>
+      <button id="pill-gp-top" class="pill pill-gp-top pill-clickable" type="button" hidden title="Gamepad connection & battery status (click to open button map)">
+        <svg class="gp-svg" viewBox="0 0 20 14" aria-hidden="true">
+          <rect x="1.2" y="2.2" width="17.6" height="9.6" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.5 7h3M7 5.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="13.2" cy="5.8" r="0.9" fill="currentColor"/>
+          <circle cx="15" cy="7.6" r="0.9" fill="currentColor"/>
+        </svg>
+        <svg class="bat-svg" viewBox="0 0 22 12" aria-hidden="true">
+          <rect x="1" y="1" width="17" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="18.5" y="3.5" width="2.2" height="5" rx="0.8" fill="currentColor"/>
+          <rect id="gp-top-bat-fill" class="bat-fill" x="2.8" y="2.8" width="13.4" height="6.4" rx="1"/>
+        </svg>
+        <span id="gp-top-bat-text">USB</span>
+      </button>
+      <span id="pill-chassis" class="pill pill-neutral">TANK</span>
+    </div>
+  </header>
+
+  <!-- Main Split Studio: Word Blocks Canvas (Left) + Live Rover HUD, X-Ray & Drive Pad (Right) -->
+  <main class="studio-layout">
+    <section class="editor-pane" aria-label="Word Blocks Workspace">
+      <div id="blockly-div" class="blockly-host"></div>
+
+      <!-- Live Code Bridge Drawer (Scratch -> Real IDE JavaScript) -->
+      <aside id="code-drawer" class="code-drawer" hidden aria-label="Live Generated Code">
+        <div class="code-drawer-head">
+          <div class="code-drawer-title">
+            <span class="ide-dots" aria-hidden="true">
+              <i class="ide-dot-r"></i><i class="ide-dot-y"></i><i class="ide-dot-g"></i>
+            </span>
+            <span class="ide-filename">rover_mission.js</span>
+            <span class="ide-lang-pill">JS</span>
+          </div>
+          <div class="code-drawer-actions">
+            <button id="btn-copy-code" class="btn-xs" type="button">Copy</button>
+            <button id="btn-close-code" class="btn-xs" type="button" aria-label="Close code view">&times;</button>
+          </div>
+        </div>
+        <div id="code-preview" class="code-preview" role="region" aria-label="Syntax highlighted JavaScript code"></div>
+      </aside>
+
+      <!-- Floating Play / Stop Action Dock -->
+      <div class="spike-action-dock" role="group" aria-label="Run and Stop Program">
+        <button id="btn-run" class="fab-run" type="button" title="Run Rover Program">
+          <span class="fab-icon" aria-hidden="true">&#9654;</span>
+        </button>
+        <button id="btn-stop" class="fab-stop" type="button" title="Emergency Stop (Spacebar)">
+          <span class="fab-icon" aria-hidden="true">&#9632;</span>
+        </button>
+      </div>
+
+      <div id="run-banner" class="run-banner" aria-live="polite">
+        <span>Ready — snap blocks together, open <strong>Teach AI</strong> to train your own toys, or press the yellow <strong>Play</strong> button! (<strong>SPACE</strong> = Emergency Stop)</span>
+      </div>
+    </section>
+
+    <div id="panel-resizer" class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Drag to resize camera panel" title="Drag left/right to resize panel (double-click to reset)"></div>
+
+    <aside class="dashboard-pane" aria-label="Live Rover Camera and AI X-Ray">
+      <!-- Live POV Camera Card (Clean Single-Cam by default; Stacked / Wide Dual-Cam when 2nd camera enabled) -->
+      <section class="card camera-card">
+        <div class="card-header">
+          <h2>Rover Eyes (POV)</h2>
+          <div class="cam-header-controls">
+            <button id="btn-wide-cam" class="btn-cam-gear" type="button" hidden title="Expand dual-camera view side-by-side"><svg class="ui-ico" aria-hidden="true"><use href="#ico-wide"></use></svg> Wide</button>
+            <button id="btn-cameras" class="btn-cam-gear" type="button" title="Configure Camera 1 / Camera 2 IP addresses">
+              <svg class="ui-ico" aria-hidden="true"><use href="#ico-gear"></use></svg> Cameras
+            </button>
+            <span id="led-chip" class="led-chip">
+              <span id="led-dot" class="led-dot led-blue"></span>
+              <span id="led-label">LED: BLUE</span>
+            </span>
+          </div>
+        </div>
+        <div id="cam-view-tabs" class="cam-tabs" hidden>
+          <button class="cam-tab active" data-cam-view="both" type="button">Both Cameras</button>
+          <button class="cam-tab" data-cam-view="cam1" type="button">Cam 1 Only</button>
+          <button class="cam-tab" data-cam-view="cam2" type="button">Cam 2 Only</button>
+        </div>
+        <div id="camera-stage" class="camera-stage">
+          <!-- Camera 1 Unit -->
+          <div id="wrap-cam1" class="cam-unit selected" data-select-cam="cam1">
+            <div class="cam-unit-bar">
+              <span id="badge-cam1" class="cam-pill-badge">CAM 1</span>
+              <button id="btn-power-cam1" class="btn-cam-power" data-cam-power="cam1" type="button" title="Turn Camera 1 ON/OFF (stops network polling & saves CPU)"><svg class="ui-ico" aria-hidden="true"><use href="#ico-power"></use></svg> ON</button>
+              <span id="status-cam1" class="cam-live-status">—</span>
+              <div class="cam-mini-orient" role="group" aria-label="Rotate, flip, photo, pop out or fullscreen Camera 1">
+                <button class="mini-rot-btn" data-orient-cam="cam1" data-orient-act="rot_l" type="button" title="Turn Left"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-l"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam1" data-orient-act="rot_r" type="button" title="Turn Right"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam1" data-orient-act="flip_h" type="button" title="Flip Horizontal"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam1" data-orient-act="flip_v" type="button" title="Flip Vertical"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-v"></use></svg></button>
+                <button class="mini-rot-btn mini-snap-btn" data-cam-snap="cam1" type="button" title="Take dated photo snapshot now"><svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg></button>
+                <button class="mini-rot-btn mini-win-btn" data-cam-win="cam1" data-win-act="float" type="button" title="Detach / Dock floating hovering video"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pip"></use></svg></button>
+                <button class="mini-rot-btn mini-win-btn" data-cam-win="cam1" data-win-act="fullscreen" type="button" title="Fullscreen video"><svg class="ui-ico" aria-hidden="true"><use href="#ico-expand"></use></svg></button>
+              </div>
+            </div>
+            <div class="camera-frame">
+              <img id="camera-stream" src="/stream/cam1.mjpg" alt="Live Camera 1 POV feed" />
+            </div>
+            <div class="cam-float-resize" data-float-resize="cam1" title="Drag corner to resize"></div>
+          </div>
+
+          <!-- Camera 2 Unit (Completely hidden when only 1 camera is connected) -->
+          <div id="wrap-cam2" class="cam-unit" data-select-cam="cam2" hidden>
+            <div class="cam-unit-bar">
+              <span class="cam-pill-badge cam-pill-badge-2">CAM 2</span>
+              <button id="btn-power-cam2" class="btn-cam-power" data-cam-power="cam2" type="button" title="Turn Camera 2 ON/OFF (stops network polling & saves CPU)"><svg class="ui-ico" aria-hidden="true"><use href="#ico-power"></use></svg> ON</button>
+              <span id="status-cam2" class="cam-live-status">—</span>
+              <div class="cam-mini-orient" role="group" aria-label="Rotate, flip, photo, pop out or fullscreen Camera 2">
+                <button class="mini-rot-btn" data-orient-cam="cam2" data-orient-act="rot_l" type="button" title="Turn Left"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-l"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam2" data-orient-act="rot_r" type="button" title="Turn Right"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam2" data-orient-act="flip_h" type="button" title="Flip Horizontal"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg></button>
+                <button class="mini-rot-btn" data-orient-cam="cam2" data-orient-act="flip_v" type="button" title="Flip Vertical"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-v"></use></svg></button>
+                <button class="mini-rot-btn mini-snap-btn" data-cam-snap="cam2" type="button" title="Take dated photo snapshot now"><svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg></button>
+                <button class="mini-rot-btn mini-win-btn" data-cam-win="cam2" data-win-act="float" type="button" title="Detach / Dock floating hovering video"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pip"></use></svg></button>
+                <button class="mini-rot-btn mini-win-btn" data-cam-win="cam2" data-win-act="fullscreen" type="button" title="Fullscreen video"><svg class="ui-ico" aria-hidden="true"><use href="#ico-expand"></use></svg></button>
+              </div>
+            </div>
+            <div class="camera-frame">
+              <img id="camera-stream-2" src="" alt="Live Camera 2 POV feed" />
+            </div>
+            <div class="cam-float-resize" data-float-resize="cam2" title="Drag corner to resize"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live AI Vision Sensors + WeDo Hardware Sensors + AI X-Ray -->
+      <section class="card telemetry-card">
+        <div class="card-header">
+          <h2 id="sensors-title">AI &amp; WeDo Sensors</h2>
+          <div class="cam-header-controls">
+            <button id="btn-hub-beep" class="btn-cam-gear" type="button" title="Test LEGO WeDo 2.0 physical hub piezo buzzer"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Beep</button>
+            <span id="motors-label" class="motors-badge">A: 0% &nbsp;|&nbsp; B: 0%</span>
+          </div>
+        </div>
+
+        <div class="sensor-grid">
+          <div class="sensor-tile">
+            <span class="sensor-name">MAIN OBJECT</span>
+            <span id="val-object" class="sensor-value">—</span>
+          </div>
+          <div id="tile-qr" class="sensor-tile">
+            <span class="sensor-name">QR SIGN</span>
+            <span id="val-qr" class="sensor-value">—</span>
+          </div>
+          <div class="sensor-tile">
+            <span class="sensor-name">TARGET X (-100..100)</span>
+            <span id="val-x" class="sensor-value">0</span>
+            <div class="meter-track center-track">
+              <div class="meter-center-line"></div>
+              <div id="bar-x" class="meter-marker"></div>
+            </div>
+          </div>
+          <div class="sensor-tile">
+            <span class="sensor-name">DISTANCE / SIZE</span>
+            <span id="val-size" class="sensor-value">0%</span>
+            <div class="meter-track">
+              <div id="bar-size" class="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live WeDo 2.0 Hardware Sensors (Distance, Tilt, Hub Button) + Center Color Sensor -->
+        <div class="wedo-sensor-strip">
+          <div class="mini-sensor" title="LEGO WeDo 2.0 Infrared Distance/Motion Sensor (0=close, 10=far)">
+            <span class="mini-s-lbl">WEDO DIST</span>
+            <strong id="val-wedo-dist" class="mini-s-val">—</strong>
+          </div>
+          <div class="mini-sensor" title="LEGO WeDo 2.0 Tilt Sensor direction & angle">
+            <span class="mini-s-lbl">WEDO TILT</span>
+            <strong id="val-wedo-tilt" class="mini-s-val">flat</strong>
+          </div>
+          <div class="mini-sensor" title="Detected color at camera crosshair or hardware Color Sensor">
+            <span class="mini-s-lbl">COLOR</span>
+            <strong class="mini-s-val color-val-wrap"><span id="val-color-dot" class="color-swatch"></span><span id="val-color">—</span></strong>
+          </div>
+          <div class="mini-sensor" title="Physical SmartHub green button">
+            <span class="mini-s-lbl">HUB BTN</span>
+            <strong id="val-hub-btn" class="mini-s-val">off</strong>
+          </div>
+          <div class="mini-sensor" title="Live SmartHub Power (Voltage & Current if reported by hub)">
+            <span class="mini-s-lbl">HUB PWR</span>
+            <strong id="val-hub-pwr" class="mini-s-val">—</strong>
+          </div>
+        </div>
+
+        <!-- Connected Hub Ports (Auto-Detected Motors / Distance / Tilt / Color) + 1-Click Add to Scratch -->
+        <div id="hub-ports-strip" class="custom-objects-strip">
+          <span class="hub-ports-lbl"><svg class="ui-ico" aria-hidden="true"><use href="#ico-plug"></use></svg> Hub Ports:</span>
+          <div id="hub-ports-chips" class="custom-objects-chips"></div>
+          <button id="btn-rediscover-ports" class="mini-rot-btn" type="button" title="Re-scan Hub Ports (Port 1 & Port 2 motors/sensors)"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg></button>
+        </div>
+
+        <!-- Trained Custom Objects Quick List -->
+        <div id="custom-objects-strip" class="custom-objects-strip">
+          <span class="custom-strip-lbl"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> My Objects:</span>
+          <div id="custom-objects-chips" class="custom-objects-chips"></div>
+        </div>
+
+        <!-- Live AI X-Ray Confidence Slider + Top Matches -->
+        <div class="xray-box">
+          <div class="xray-head">
+            <label for="xray-conf">AI Confidence Filter: <strong id="xray-conf-val">40%</strong></label>
+            <input id="xray-conf" type="range" min="20" max="85" step="5" value="40" />
+          </div>
+          <div id="xray-bars" class="xray-bars">
+            <span class="xray-empty">Point the rover at an object to inspect AI confidence...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Manual Drive Test Pad + Custom Keyboard Controls -->
+      <section class="card pad-card">
+        <div class="card-header">
+          <h2>Test Drive Pad</h2>
+          <div class="pad-header-right">
+            <button id="btn-edit-keys" class="btn-cam-gear" type="button" title="Assign custom keyboard keys for driving">
+              <svg class="ui-ico" aria-hidden="true"><use href="#ico-keyboard"></use></svg> Keys
+            </button>
+            <button id="btn-gp-map" class="btn-cam-gear" type="button" title="Assign custom Xbox / Gamepad buttons">
+              <svg class="ui-ico" aria-hidden="true"><use href="#ico-gamepad"></use></svg> Map
+            </button>
+            <label class="speed-control" for="pad-speed">
+              <strong id="pad-speed-val">55%</strong>
+              <input id="pad-speed" type="range" min="25" max="100" step="5" value="55" />
+            </label>
+          </div>
+        </div>
+
+        <div id="pad-robot-target" class="cam-tabs" hidden>
+          <button class="cam-tab active" data-robot-target="all" type="button">All Robots</button>
+          <button class="cam-tab" data-robot-target="robot1" type="button">Robot 1</button>
+          <button class="cam-tab" data-robot-target="robot2" type="button">Robot 2</button>
+        </div>
+
+        <div id="drive-pad" class="drive-pad" role="group" aria-label="Manual rover drive buttons">
+          <div></div>
+          <button class="pad-btn" data-dir="forward" type="button" aria-label="Forward" title="Hold to drive Forward (right-click or double-click to change key)">
+            <span class="pad-arrow">&#9650;</span>
+            <kbd class="pad-key" data-key-for="forward">W</kbd>
+          </button>
+          <div></div>
+          <button class="pad-btn" data-dir="left" type="button" aria-label="Turn Left" title="Hold to turn Left (right-click or double-click to change key)">
+            <span class="pad-arrow">&#9664;</span>
+            <kbd class="pad-key" data-key-for="left">A</kbd>
+          </button>
+          <button class="pad-btn pad-stop" data-dir="stop" type="button" aria-label="Stop" title="Emergency Stop (right-click or double-click to change key)">
+            <span class="pad-arrow">&#9632;</span>
+            <kbd class="pad-key" data-key-for="stop">SPACE</kbd>
+          </button>
+          <button class="pad-btn" data-dir="right" type="button" aria-label="Turn Right" title="Hold to turn Right (right-click or double-click to change key)">
+            <span class="pad-arrow">&#9654;</span>
+            <kbd class="pad-key" data-key-for="right">D</kbd>
+          </button>
+          <div></div>
+          <button class="pad-btn" data-dir="backward" type="button" aria-label="Backward" title="Hold to drive Backward (right-click or double-click to change key)">
+            <span class="pad-arrow">&#9660;</span>
+            <kbd class="pad-key" data-key-for="backward">S</kbd>
+          </button>
+          <div></div>
+        </div>
+
+        <div id="key-hint" class="key-hint">
+          Keyboard ready — right-click or double-click any button to change its key.
+        </div>
+
+        <div id="key-presets-bar" class="key-presets-bar" hidden>
+          <span class="key-presets-label">Presets:</span>
+          <button class="key-preset-btn" data-key-preset="wasd" type="button">WASD + Space</button>
+          <button class="key-preset-btn" data-key-preset="arrows" type="button">Arrows + Space</button>
+          <button class="key-preset-btn" data-key-preset="numpad" type="button">8-4-6-2 + 5</button>
+        </div>
+
+        <div id="gamepad-strip" class="gamepad-strip" hidden>
+          <div class="gamepad-strip-top">
+            <span class="gamepad-badge"><svg class="ui-ico" aria-hidden="true"><use href="#ico-gamepad"></use></svg> <span id="gamepad-name">Xbox 360 Controller</span></span>
+            <div class="gamepad-strip-actions">
+              <span id="gamepad-bat-chip" class="gamepad-bat-chip" title="Gamepad battery status">USB RX</span>
+              <span id="gamepad-gear" class="gamepad-gear">Speed 55%</span>
+              <button id="btn-gp-map-inline" class="btn-gp-mini" type="button" title="Customize all gamepad buttons"><svg class="ui-ico" aria-hidden="true"><use href="#ico-gear"></use></svg> Buttons</button>
+            </div>
+          </div>
+          <div id="gamepad-legend" class="gamepad-legend">
+            RT: Gas &bull; LT: Reverse &bull; L-Stick/D-Pad: Steer &bull; LB/RB: Speed &bull; A: Horn &bull; X: Siren &bull; Y: LED &bull; B: Stop
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Teach My Rover AI Modal (Few-Shot Offline Trainer) -->
+  <div id="teach-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="teach-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="teach-title"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Teach My Rover AI</h2>
+          <p class="modal-sub">Capture photos of your cat, LEGO car, or favorite toy from the rover camera — or upload photos — then click <strong>Train AI</strong> (~1 sec on CPU!).</p>
+        </div>
+        <button id="btn-close-teach" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <div class="teach-body">
+        <!-- Left: Live Capture Preview with Center Target Box -->
+        <div class="teach-preview-col">
+          <div class="teach-camera-wrap">
+            <img id="teach-camera-stream" src="" alt="Rover capture preview" />
+            <div class="capture-reticle" aria-hidden="true">
+              <span>Hold object inside box</span>
+            </div>
+          </div>
+          <div class="teach-tips">
+            <strong>Pro Engineer Tips:</strong>
+            <ul>
+              <li>Capture <strong>5–10 photos</strong> per object from slightly different angles.</li>
+              <li>You can also create a <code>background</code> class (empty room) so the AI ignores empty floors.</li>
+              <li>Trained objects automatically appear in <strong>AI Vision</strong> blocks!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Custom Object Classes + Train Button -->
+        <div class="teach-classes-col">
+          <form id="form-add-class" class="add-class-row">
+            <input id="input-class-name" type="text" maxlength="28" placeholder="New object name (e.g. my_cat, red_truck)" required />
+            <button class="btn btn-primary" type="submit">+ Add Object</button>
+          </form>
+
+          <div id="teach-class-list" class="teach-class-list"></div>
+
+          <div class="teach-footer">
+            <div id="teach-status" class="teach-status">Ready to train your custom objects.</div>
+            <button id="btn-train-ai" class="btn btn-train" type="button">
+              <svg class="ui-ico" aria-hidden="true"><use href="#ico-bolt"></use></svg> Train AI Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Multi-Robot Hardware Manager Modal (Simultaneous Robot 1 + Robot 2 + BLE/USB Scanner) -->
+  <div id="hw-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="hw-title">
+    <div class="modal-sheet modal-hw">
+      <div class="modal-header">
+        <div>
+          <h2 id="hw-title">Connect Your Robots (Simultaneous Multi-Device)</h2>
+          <p class="modal-sub">Connect <strong>2 robots at the same time</strong> — e.g. LEGO WeDo 2.0 on Robot 1 + any Chinese BLE/USB motor kit, Powered Up, SPIKE, or Arduino on Robot 2!</p>
+        </div>
+        <button id="btn-close-hw" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <div class="hw-body">
+        <div class="hw-slot-tabs" role="tablist" aria-label="Robot slots">
+          <button id="tab-slot-robot1" class="hw-slot-tab active" data-hw-slot="robot1" type="button">
+            <span class="slot-dot" id="dot-slot-robot1"></span>
+            <strong>Robot 1</strong>
+            <span id="label-slot-robot1" class="slot-sub">Auto-Detect</span>
+          </button>
+          <button id="tab-slot-robot2" class="hw-slot-tab" data-hw-slot="robot2" type="button">
+            <span class="slot-dot" id="dot-slot-robot2"></span>
+            <strong>Robot 2 (2nd Kit)</strong>
+            <span id="label-slot-robot2" class="slot-sub">Slot Off</span>
+          </button>
+        </div>
+
+        <div class="hw-scan-panel">
+          <div class="hw-scan-head">
+            <button id="btn-hw-scan" class="btn btn-primary" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-search"></use></svg> Scan Nearby Robots (BLE &amp; USB)</button>
+            <label class="gp-stick-toggle" title="Also show unknown / unnamed BLE beacons in the room">
+              <input id="chk-hw-unknown" type="checkbox" />
+              Show unknown BLE
+            </label>
+            <input id="input-hw-addr" class="hw-addr-input" type="text" placeholder="Optional BLE MAC or USB port (/dev/ttyUSB0)" />
+          </div>
+          <div id="hw-scan-results" class="hw-scan-results" hidden></div>
+        </div>
+
+        <div class="hw-chassis-row">
+          <span>Drivetrain Mode (Active Slot):</span>
+          <label class="radio-pill"><input type="radio" name="hw-mode" value="tank" checked /> Tank (2 Motors)</label>
+          <label class="radio-pill"><input type="radio" name="hw-mode" value="single_diff" /> Single Diff (1 Motor)</label>
+        </div>
+
+        <div class="hw-chassis-row hw-motor-dir-row">
+          <span>Motor Rotation &amp; Ports:</span>
+          <label class="gp-stick-toggle" title="Flip Left Motor (Port A) forward/backward spin">
+            <input id="chk-hw-inv-l" type="checkbox" />
+            <svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg> Flip Left (A)
+          </label>
+          <label class="gp-stick-toggle" title="Flip Right Motor (Port B) forward/backward spin">
+            <input id="chk-hw-inv-r" type="checkbox" checked />
+            <svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg> Flip Right (B)
+          </label>
+          <label class="gp-stick-toggle" title="Swap Left and Right motor ports (A ↔ B)">
+            <input id="chk-hw-swap" type="checkbox" />
+            <svg class="ui-ico" aria-hidden="true"><use href="#ico-wide"></use></svg> Swap A &harr; B
+          </label>
+        </div>
+
+        <div id="hw-driver-grid" class="hw-driver-grid"></div>
+
+        <div class="teach-footer">
+          <div id="hw-status" class="teach-status">Select a slot (Robot 1 or Robot 2) and pick a kit or click Scan to discover unknown BLE/USB kits.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gamepad Button Remapper Modal (Supports ALL Controller Buttons) -->
+  <div id="gp-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gp-title">
+    <div class="modal-sheet modal-cam">
+      <div class="modal-header">
+        <div>
+          <h2 id="gp-title">&#127918; Gamepad Button Settings</h2>
+          <p class="modal-sub">Click any action below and press <strong>ANY button</strong> on your Xbox 360 / USB / Bluetooth controller (A, B, X, Y, LB, RB, LT, RT, Back, Start, Guide, Stick Clicks, D-Pad, or extra buttons).</p>
+        </div>
+        <button id="btn-close-gp" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <div class="hw-body">
+        <div class="gp-live-bar">
+          <span id="gp-modal-conn" class="gp-conn-pill">Waiting for controller...</span>
+          <span id="gp-live-readout" class="gp-live-readout">Press any button to test</span>
+          <label class="gp-stick-toggle">
+            <input id="chk-gp-stick" type="checkbox" checked />
+            Left Stick → Robot 1
+          </label>
+          <label class="gp-stick-toggle">
+            <input id="chk-gp-rstick" type="checkbox" checked />
+            Right Stick → Robot 2 (Crane/Arm)
+          </label>
+        </div>
+
+        <div class="gp-workflow-tip">
+          <svg class="ui-ico" aria-hidden="true"><use href="#ico-bolt"></use></svg> <strong>Parallel Scratch Workflows:</strong> Drop any yellow <code>when gamepad [B / A / X / Y...] pressed</code> block on the canvas — pressing that button launches that workflow immediately in parallel while you drive!
+        </div>
+
+        <div id="gp-map-grid" class="gp-map-grid"></div>
+
+        <div class="teach-footer">
+          <div id="gp-map-status" class="teach-status">Click a button chip to rebind (Esc cancels).</div>
+          <button id="btn-gp-reset" class="btn btn-light" type="button">Reset Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence Photos Gallery Modal (Dated & Timestamped Snapshots) -->
+  <div id="photos-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="photos-title">
+    <div class="modal-sheet modal-hw">
+      <div class="modal-header">
+        <div>
+          <h2 id="photos-title"><svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg> Rover Evidence Photos (Date &amp; Time Stamped)</h2>
+          <p class="modal-sub">Every snapshot is saved automatically with date, time &amp; detected object label in: <code id="photos-folder-path">ai-rover-studio/photos</code></p>
+        </div>
+        <button id="btn-close-photos" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <div class="hw-body">
+        <div class="photos-toolbar">
+          <button id="btn-snap-now-1" class="btn btn-primary" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg> Snap Cam 1 Now</button>
+          <button id="btn-refresh-photos" class="btn btn-light" type="button">Refresh</button>
+          <span id="photos-status" class="teach-status">Use the "take photo" Scratch block to catch messy items automatically!</span>
+        </div>
+
+        <div id="photos-grid" class="photos-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Video Overlay -->
+  <div id="video-fs-overlay" class="video-fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Fullscreen Camera View">
+    <div class="video-fs-bar">
+      <span id="fs-cam-badge" class="cam-pill-badge">CAM 1</span>
+      <span id="fs-cam-status" class="fs-cam-status">Live POV Stream</span>
+      <div class="video-fs-actions">
+        <button class="btn-xs" data-fs-orient="rot_l" type="button" title="Turn Left"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-l"></use></svg></button>
+        <button class="btn-xs" data-fs-orient="rot_r" type="button" title="Turn Right"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg></button>
+        <button class="btn-xs" data-fs-orient="flip_h" type="button" title="Flip H"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg></button>
+        <button class="btn-xs" data-fs-orient="flip_v" type="button" title="Flip V"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-v"></use></svg></button>
+        <button id="btn-exit-fs" class="btn btn-light" type="button">Exit Fullscreen (Esc)</button>
+      </div>
+    </div>
+    <div class="video-fs-stage">
+      <img id="video-fs-img" src="" alt="Fullscreen rover camera feed" />
+    </div>
+  </div>
+
+  <!-- Sound Studio Modal (Record Your Own Voice / Upload MP3 / Preview FX & Rajesh) -->
+  <div id="sound-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sound-title">
+    <div class="modal-sheet modal-hw">
+      <div class="modal-header">
+        <div>
+          <h2 id="sound-title"><svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Rover Sound &amp; Voice Studio</h2>
+          <p class="modal-sub">Record your own voice or upload MP3/WAV clips — they automatically appear inside the <strong>play sound</strong> Scratch block!</p>
+        </div>
+        <button id="btn-close-sound" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <div class="hw-body">
+        <!-- Phone Speaker + Live Walkie-Talkie Relay -->
+        <div class="speaker-relay-card">
+          <div class="speaker-relay-top">
+            <div>
+              <strong><svg class="ui-ico" aria-hidden="true"><use href="#ico-phone"></use></svg> Robot Phone Speaker &amp; Walkie-Talkie</strong>
+              <div class="speaker-sub">Play rover sounds/TTS or talk live through the Huawei phone mounted on your robot!</div>
+            </div>
+            <span id="speaker-conn-pill" class="gp-conn-pill">0 Phones</span>
+          </div>
+          <div class="speaker-controls-row">
+            <label class="speaker-route-lbl">
+              Output to:
+              <select id="sel-audio-route" class="gp-sound-select">
+                <option value="pc">PC Speakers Only</option>
+                <option value="phone">Phone Speaker Only</option>
+                <option value="both">Both PC + Phone</option>
+              </select>
+            </label>
+            <button id="btn-walkie-talk" class="btn btn-primary" type="button" title="Hold or click to talk live from your PC mic to the phone on the rover!">
+              <svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Hold to Talk (Live)
+            </button>
+            <a id="speaker-lan-link" class="btn btn-light" href="/phone_speaker.html" target="_blank" rel="noopener">Open Page</a>
+          </div>
+          <div id="speaker-qr-wrap" class="speaker-qr-row">
+            <img id="speaker-qr-img" src="/api/speaker/qr.png" alt="Scan QR to open Phone Speaker" width="84" height="84" />
+            <div class="speaker-qr-meta">
+              <div>Scan on Huawei phone (same Wi-Fi): <code id="speaker-url-text">Loading...</code></div>
+              <div id="walkie-status" class="teach-status">Tip: Tap "Enable Robot Speaker" on the phone once, then pick Phone/Both!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Microphone Recorder & Audio Upload -->
+        <div class="rec-panel">
+          <input id="input-sound-name" type="text" maxlength="28" placeholder="Sound name (e.g. hey_cat, my_siren)" />
+          <button id="btn-rec-toggle" class="btn btn-rec" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rec"></use></svg> Record Mic</button>
+          <span id="rec-timer" class="rec-timer">0:00</span>
+          <button id="btn-upload-sound" class="btn btn-light" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-upload"></use></svg> Upload MP3/WAV</button>
+          <input id="upload-sound-input" type="file" accept="audio/*" hidden />
+        </div>
+
+        <div id="sound-status" class="teach-status">Ready — record your voice or test built-in sirens, fanfares &amp; voices below!</div>
+
+        <!-- Saved Student Sounds -->
+        <div>
+          <div class="section-mini-title">My Recorded &amp; Uploaded Sounds</div>
+          <div id="custom-sound-list" class="sound-chip-grid"></div>
+        </div>
+
+        <!-- Built-in Sound FX Preview (Victory, Alarms & Silly Kids FX!) -->
+        <div>
+          <div class="section-mini-title">Built-in Effects &amp; Silly Sounds (Click to Preview)</div>
+          <div class="sound-chip-grid">
+            <button class="sound-chip" data-fx="tada" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Ta-daa!</button>
+            <button class="sound-chip" data-fx="victory" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Victory</button>
+            <button class="sound-chip" data-fx="level_up" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rocket"></use></svg> Level Up</button>
+            <button class="sound-chip" data-fx="owl" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Owl Hoot</button>
+            <button class="sound-chip" data-fx="fart" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Mega Fart</button>
+            <button class="sound-chip" data-fx="burp" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Giant Burp</button>
+            <button class="sound-chip" data-fx="laugh" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Silly Laugh</button>
+            <button class="sound-chip" data-fx="giggle" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Chipmunk Giggle</button>
+            <button class="sound-chip" data-fx="cry" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Cartoon Cry</button>
+            <button class="sound-chip" data-fx="boing" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bolt"></use></svg> Boing!</button>
+            <button class="sound-chip" data-fx="duck_quack" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Duck Quack</button>
+            <button class="sound-chip" data-fx="sad_trombone" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Fail Trombone</button>
+            <button class="sound-chip" data-fx="slide_whistle" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Slide Whistle</button>
+            <button class="sound-chip" data-fx="bonk" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bolt"></use></svg> Bonk!</button>
+            <button class="sound-chip" data-fx="shutter" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-camera"></use></svg> Camera Click</button>
+            <button class="sound-chip" data-fx="siren" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bell"></use></svg> Police Siren</button>
+            <button class="sound-chip" data-fx="red_alert" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-alert"></use></svg> Red Alert</button>
+            <button class="sound-chip" data-fx="danger" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-alert"></use></svg> Danger Buzzer</button>
+            <button class="sound-chip" data-fx="alarm" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bell"></use></svg> Alarm</button>
+            <button class="sound-chip" data-fx="horn" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Horn</button>
+            <button class="sound-chip" data-fx="laser" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bolt"></use></svg> Laser</button>
+            <button class="sound-chip" data-fx="chirp" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-cpu"></use></svg> Robot Chirp</button>
+          </div>
+        </div>
+
+        <!-- Character Voices Tester -->
+        <div>
+          <div class="section-mini-title">Character Voices (Click to Hear)</div>
+          <div class="sound-chip-grid">
+            <button class="sound-chip voice-chip" data-voice="default" data-sample="Systems online! Ready to roll." type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-user"></use></svg> Default</button>
+            <button class="sound-chip voice-chip" data-voice="female" data-sample="Hello! Target acquired and ready for action." type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-user"></use></svg> Female</button>
+            <button class="sound-chip voice-chip" data-voice="male" data-sample="Rover online! All engines at full power." type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-user"></use></svg> Male</button>
+            <button class="sound-chip voice-chip" data-voice="rajesh" data-sample="Namaste my friend! I am Rajesh, your AI rover!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-user"></use></svg> Rajesh (Indian)</button>
+            <button class="sound-chip voice-chip" data-voice="wizard" data-sample="Once upon a time, a brave little rover guarded the kingdom!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Old Wizard</button>
+            <button class="sound-chip voice-chip" data-voice="fairy" data-sample="Twinkle twinkle! Magic dust says clean up your room!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-star"></use></svg> Sparkle Fairy</button>
+            <button class="sound-chip voice-chip" data-voice="bunny" data-sample="Eh, what's up doc? Looks like somebody left a toy on the floor!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Cheeky Bunny</button>
+            <button class="sound-chip voice-chip" data-voice="duck" data-sample="Quack! You're despicable! Pick up that mess right now!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Quacky Duck</button>
+            <button class="sound-chip voice-chip" data-voice="goblin" data-sample="Hehehe! Caught you red-handed! Photo evidence saved!" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-mic"></use></svg> Silly Goblin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera IP & Dual-Camera Setup Modal -->
+  <div id="cam-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cam-title">
+    <div class="modal-sheet modal-cam">
+      <div class="modal-header">
+        <div>
+          <h2 id="cam-title"><svg class="ui-ico" aria-hidden="true"><use href="#ico-gear"></use></svg> Camera Setup (1 or 2 Cameras)</h2>
+          <p class="modal-sub">Enter an IP Webcam address (e.g. <code>192.168.1.125:8080</code>) or <code>0</code> for your PC webcam. Saved automatically to <code>config.yaml</code>!</p>
+        </div>
+        <button id="btn-close-cam" class="btn btn-light" type="button">Done &times;</button>
+      </div>
+
+      <form id="form-cameras" class="hw-body">
+        <div class="cam-config-row">
+          <label for="input-cam1"><strong>Camera 1 (Primary)</strong></label>
+          <div class="cam-input-group">
+            <input id="input-cam1" type="text" placeholder="192.168.1.125:8080 or 0" />
+            <button id="btn-cam1-webcam" class="btn btn-light" type="button">PC Webcam (0)</button>
+          </div>
+          <div class="cam-orient-row">
+            <button id="btn-cam1-rot-left" class="btn-orient" type="button" title="Turn left 90°"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-l"></use></svg> Turn Left</button>
+            <button id="btn-cam1-rot-right" class="btn-orient" type="button" title="Turn right 90°"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg> Turn Right</button>
+            <button id="btn-cam1-fliph" class="btn-orient" type="button" title="Mirror left-right"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg> Flip H</button>
+            <button id="btn-cam1-flipv" class="btn-orient" type="button" title="Flip upside-down"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-v"></use></svg> Flip V</button>
+            <button id="btn-cam1-reset" class="btn-orient-reset" type="button" title="Reset orientation">Reset</button>
+          </div>
+        </div>
+
+        <div class="cam-config-row">
+          <label for="input-cam2"><strong>Camera 2 (Optional 2nd Phone / Gate / Rear Cam)</strong></label>
+          <div class="cam-input-group">
+            <input id="input-cam2" type="text" placeholder="Leave blank to disable, or enter 2nd phone IP / 0" />
+            <button id="btn-cam2-webcam" class="btn btn-light" type="button">PC Webcam (0)</button>
+            <button id="btn-cam2-off" class="btn btn-light" type="button">Off</button>
+          </div>
+          <div class="cam-orient-row">
+            <button id="btn-cam2-rot-left" class="btn-orient" type="button" title="Turn left 90°"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-l"></use></svg> Turn Left</button>
+            <button id="btn-cam2-rot-right" class="btn-orient" type="button" title="Turn right 90°"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rot-r"></use></svg> Turn Right</button>
+            <button id="btn-cam2-fliph" class="btn-orient" type="button" title="Mirror left-right"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-h"></use></svg> Flip H</button>
+            <button id="btn-cam2-flipv" class="btn-orient" type="button" title="Flip upside-down"><svg class="ui-ico" aria-hidden="true"><use href="#ico-flip-v"></use></svg> Flip V</button>
+            <button id="btn-cam2-reset" class="btn-orient-reset" type="button" title="Reset orientation">Reset</button>
+          </div>
+        </div>
+
+        <div class="teach-footer">
+          <div id="cam-status" class="teach-status">Tip: Try Cam 1 = Huawei phone and Cam 2 = PC Webcam (0) for instant Dual-Cam games!</div>
+          <button class="btn btn-primary" type="submit">Save &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <input id="upload-photos-input" type="file" accept="image/*" multiple hidden />
+
+  <!-- 100% Offline Blockly (Zelos Scratch 3.0 Word-Block renderer) -->
+  <script src="vendor/blockly.min.js"></script>
+  <script src="blocks.js"></script>
+  <script src="missions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

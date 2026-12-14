@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI-Rover Phone Speaker &amp; Walkie-Talkie</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.94);
+      border: 1.5px solid #334155;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #334155;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .status-pill.ok {
+      background: #14532d;
+      color: #86efac;
+    }
+    .status-pill.live {
+      background: #7c2d12;
+      color: #fed7aa;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .big-btn {
+      width: 100%;
+      padding: 18px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+      margin-bottom: 12px;
+    }
+    .big-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    }
+    .test-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #475569;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #0f172a;
+      color: #e2e8f0;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .log-box {
+      background: #0b1220;
+      border: 1px solid #253247;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #93c5fd;
+      min-height: 92px;
+      max-height: 180px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    .vol-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 10px 0 14px;
+    }
+    .vol-row input { flex: 1; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      AI-Rover Phone Speaker
+    </h1>
+    <p class="sub">Mount this phone on your rover — it will play rover sound effects, AI speech, and live Walkie-Talkie voice from your PC!</p>
+
+    <div id="pill" class="status-pill">
+      <span class="dot"></span>
+      <span id="pill-text">Tap button below to enable audio</span>
+    </div>
+
+    <button id="btn-enable" class="big-btn" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      Enable Robot Speaker
+    </button>
+
+    <div class="vol-row">
+      <label for="vol-slider"><strong>Volume</strong></label>
+      <input id="vol-slider" type="range" min="10" max="150" step="5" value="100" />
+      <span id="vol-val">100%</span>
+    </div>
+
+    <button id="btn-test" class="test-btn" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      Test Phone Speaker
+    </button>
+
+    <div id="log" class="log-box">Ready. Waiting for user tap...</div>
+
+    <div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:#0f172a;border:1px solid #334155;text-align:left;font-size:12px;color:#cbd5e1;line-height:1.45;">
+      <strong style="display:inline-flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Huawei EMUI 12 Tip (Video + Sound at once):
+      </strong>
+      <ol style="margin:6px 0 0 18px;padding:0;">
+        <li>Tap <strong>Enable Robot Speaker</strong> above first.</li>
+        <li>Swipe from edge &rarr; hold to open <strong>Split Screen / Floating Window</strong> with <strong>IP Webcam</strong> on one half and Chrome here on the other (keeps Chrome audio awake!).</li>
+      </ol>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const elBtnEnable = document.getElementById('btn-enable');
+      const elBtnTest = document.getElementById('btn-test');
+      const elPill = document.getElementById('pill');
+      const elPillText = document.getElementById('pill-text');
+      const elVol = document.getElementById('vol-slider');
+      const elVolVal = document.getElementById('vol-val');
+      const elLog = document.getElementById('log');
+
+      let audioCtx = null;
+      let masterGain = null;
+      let ws = null;
+      let nextPlayTime = 0;
+      let activeSource = null;
+
+      function addLog(msg) {
+        const ts = new Date().toLocaleTimeString();
+        const line = `[${ts}] ${msg}`;
+        elLog.textContent = line + '\n' + elLog.textContent.slice(0, 1200);
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = Number(elVol.value) / 100;
+          masterGain.connect(audioCtx.destination);
+          // Ultra-quiet sub-audible keep-alive pulse so Android Chrome keeps Web Audio active in split/background!
+          try {
+            const keepOsc = audioCtx.createOscillator();
+            const keepGain = audioCtx.createGain();
+            keepOsc.frequency.value = 1;
+            keepGain.gain.value = 0.00005;
+            keepOsc.connect(keepGain);
+            keepGain.connect(audioCtx.destination);
+            keepOsc.start();
+          } catch (_err) {}
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      async function requestKeepAwake() {
+        if ('wakeLock' in navigator && navigator.wakeLock) {
+          try { await navigator.wakeLock.request('screen'); } catch (_err) {}
+        }
+        if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: 'AI-Rover Phone Speaker',
+              artist: 'Robot Audio & Walkie-Talkie'
+            });
+            navigator.mediaSession.playbackState = 'playing';
+          } catch (_err) {}
+        }
+      }
+
+      elVol.addEventListener('input', () => {
+        elVolVal.textContent = `${elVol.value}%`;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime(Number(elVol.value) / 100, audioCtx.currentTime);
+        }
+      });
+
+      function playSynth(name) {
+        const ctx = ensureAudio();
+        const now = ctx.currentTime;
+        const tone = (freq, start, dur, type = 'sine', gainVal = 0.25, endFreq = null) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + start);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + start + dur);
+          }
+          g.gain.setValueAtTime(Math.max(0.001, gainVal), now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.03);
+        };
+        const noiseBurst = (start, dur, filterFreq, qVal, gainVal) => {
+          const bufSize = Math.max(1, Math.floor(ctx.sampleRate * dur));
+          const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(filterFreq, now + start);
+          filt.Q.setValueAtTime(qVal, now + start);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(Math.max(0.001, gainVal), now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          src.connect(filt);
+          filt.connect(g);
+          g.connect(masterGain);
+          src.start(now + start);
+          src.stop(now + start + dur + 0.03);
+        };
+
+        switch (String(name || 'beep').toLowerCase()) {
+          case 'tada':
+            tone(523.25, 0.00, 0.14, 'triangle', 0.26);
+            tone(783.99, 0.16, 0.55, 'triangle', 0.28);
+            tone(1046.5, 0.16, 0.55, 'triangle', 0.24);
+            break;
+          case 'victory':
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.11, i === 3 ? 0.34 : 0.11, 'triangle', 0.24));
+            break;
+          case 'level_up':
+            [440, 554.37, 659.25, 880, 1108.7].forEach((f, i) => tone(f, i * 0.08, 0.15, 'square', 0.14));
+            break;
+          case 'owl':
+            tone(440, 0.00, 0.24, 'sine', 0.26, 390);
+            tone(415, 0.36, 0.15, 'sine', 0.22, 445);
+            tone(445, 0.53, 0.52, 'sine', 0.28, 365);
+            break;
+          case 'fart':
+            tone(92, 0.00, 0.68, 'sawtooth', 0.34, 44);
+            noiseBurst(0.02, 0.60, 260, 1.5, 0.26);
+            break;
+          case 'burp':
+            tone(135, 0.00, 0.58, 'sawtooth', 0.34, 64);
+            noiseBurst(0.04, 0.45, 520, 2.5, 0.18);
+            break;
+          case 'laugh':
+            [0.0, 0.14, 0.28, 0.42, 0.58].forEach((t, i) => tone(560 - i * 42, t, 0.11, 'triangle', 0.26, 380));
+            break;
+          case 'giggle':
+            [0.0, 0.09, 0.18, 0.27, 0.36].forEach((t, i) => tone(1050 + (i % 2) * 260, t, 0.075, 'sine', 0.22, 1300));
+            break;
+          case 'cry':
+            [0.0, 0.30, 0.62].forEach((t, i) => tone(700 - i * 55, t, 0.26, 'triangle', 0.24, 420));
+            break;
+          case 'boing':
+            tone(160, 0.00, 0.18, 'triangle', 0.28, 480);
+            tone(480, 0.18, 0.36, 'triangle', 0.24, 210);
+            break;
+          case 'duck_quack':
+            [0.0, 0.22].forEach((t) => tone(290, t, 0.16, 'sawtooth', 0.24, 190));
+            break;
+          case 'sad_trombone':
+            [233.08, 220.0, 207.65, 196.0].forEach((f, i) => tone(f, i * 0.28, i === 3 ? 0.70 : 0.24, 'sawtooth', 0.18, i === 3 ? 175 : null));
+            break;
+          case 'slide_whistle':
+            tone(420, 0.00, 0.28, 'sine', 0.24, 1680);
+            tone(1680, 0.30, 0.32, 'sine', 0.24, 360);
+            break;
+          case 'bonk':
+            tone(380, 0.00, 0.14, 'triangle', 0.32, 115);
+            noiseBurst(0.00, 0.05, 900, 2.0, 0.20);
+            break;
+          case 'shutter':
+            noiseBurst(0.00, 0.035, 2400, 1.2, 0.26);
+            noiseBurst(0.055, 0.045, 1800, 1.4, 0.22);
+            break;
+          case 'siren':
+            tone(520, 0.00, 0.35, 'sawtooth', 0.18, 1180);
+            tone(1180, 0.35, 0.35, 'sawtooth', 0.18, 520);
+            tone(520, 0.70, 0.35, 'sawtooth', 0.18, 1180);
+            tone(1180, 1.05, 0.35, 'sawtooth', 0.18, 520);
+            break;
+          case 'red_alert':
+          case 'alarm':
+            tone(880, 0.00, 0.16, 'square', 0.16);
+            tone(620, 0.18, 0.16, 'square', 0.16);
+            tone(880, 0.36, 0.18, 'square', 0.16);
+            break;
+          case 'danger':
+            tone(175, 0.00, 0.25, 'sawtooth', 0.22);
+            tone(145, 0.28, 0.35, 'sawtooth', 0.22);
+            break;
+          case 'horn':
+            tone(340, 0, 0.30, 'sawtooth', 0.18);
+            tone(425, 0, 0.30, 'sawtooth', 0.18);
+            break;
+          case 'laser':
+            tone(1250, 0, 0.26, 'sawtooth', 0.20, 170);
+            break;
+          case 'chirp':
+            tone(620, 0.00, 0.09, 'sine', 0.22, 1380);
+            tone(860, 0.14, 0.12, 'sine', 0.22, 1650);
+            break;
+          default:
+            tone(760, 0, 0.16, 'sine', 0.24);
+            break;
+        }
+      }
+
+      async function playRemoteUrl(url) {
+        const ctx = ensureAudio();
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) return;
+          const arr = await resp.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arr);
+          if (activeSource) {
+            try { activeSource.stop(); } catch (_err) {}
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = decoded;
+          src.connect(masterGain);
+          activeSource = src;
+          src.start(0);
+        } catch (err) {
+          addLog(`Audio error: ${err.message || err}`);
+        }
+      }
+
+      function playPcmChunk(b64, sampleRate) {
+        const ctx = ensureAudio();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const pcm16 = new Int16Array(bytes.buffer);
+        if (pcm16.length === 0) return;
+
+        const audioBuf = ctx.createBuffer(1, pcm16.length, sampleRate || 16000);
+        const chan = audioBuf.getChannelData(0);
+        for (let i = 0; i < pcm16.length; i++) {
+          chan[i] = pcm16[i] / 32768.0;
+        }
+
+        const src = ctx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(masterGain);
+        const now = ctx.currentTime;
+        if (nextPlayTime < now || nextPlayTime > now + 0.5) {
+          nextPlayTime = now + 0.04;
+        }
+        src.start(nextPlayTime);
+        nextPlayTime += audioBuf.duration;
+      }
+
+      function connectWs() {
+        const qs = new URLSearchParams(window.location.search);
+        const host = window.location.hostname || '127.0.0.1';
+        const wsPort = qs.get('ws_port') || (Number(window.location.port || 8786) - 1);
+        const url = `ws://${host}:${wsPort}`;
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+
+        ws = new WebSocket(url);
+        ws.onopen = () => {
+          ws.send(JSON.stringify({ cmd: 'register_speaker' }));
+          elPill.className = 'status-pill ok';
+          elPillText.textContent = 'Connected to AI-Rover PC!';
+          addLog(`Connected as rover speaker (${url})`);
+        };
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (!msg || !msg.type) return;
+            if (msg.type === 'speaker_play_sound') {
+              const snd = String(msg.sound || 'beep');
+              addLog(`Sound: ${snd}`);
+              if (snd.startsWith('custom:')) {
+                playRemoteUrl(`/api/sounds/file/${encodeURIComponent(snd.slice(7))}?t=${Date.now()}`);
+              } else {
+                playSynth(snd);
+              }
+            } else if (msg.type === 'speaker_say') {
+              const v = String(msg.voice || 'default');
+              const txt = String(msg.text || '');
+              addLog(`Say (${v}): "${txt}"`);
+              playRemoteUrl(`/api/tts?voice=${encodeURIComponent(v)}&text=${encodeURIComponent(txt)}`);
+            } else if (msg.type === 'voice_stream') {
+              elPill.className = 'status-pill live';
+              elPillText.textContent = 'Walkie-Talkie LIVE!';
+              playPcmChunk(msg.pcm16_b64, Number(msg.sample_rate) || 16000);
+            } else if (msg.type === 'speaker_stop') {
+              if (activeSource) {
+                try { activeSource.stop(); } catch (_err) {}
+                activeSource = null;
+              }
+              elPill.className = 'status-pill ok';
+              elPillText.textContent = 'Connected to AI-Rover PC!';
+            }
+          } catch (_err) {}
+        };
+        ws.onclose = () => {
+          elPill.className = 'status-pill';
+          elPillText.textContent = 'Reconnecting to PC...';
+          setTimeout(connectWs, 1500);
+        };
+        ws.onerror = () => {
+          try { ws.close(); } catch (_err) {}
+        };
+      }
+
+      elBtnEnable.addEventListener('click', () => {
+        ensureAudio();
+        requestKeepAwake();
+        playSynth('chirp');
+        elBtnEnable.classList.add('active');
+        elBtnEnable.innerHTML = '&#10003; Speaker Active';
+        connectWs();
+      });
+
+      elBtnTest.addEventListener('click', () => {
+        ensureAudio();
+        playSynth('tada');
+        addLog('Local speaker test (Ta-daa!)');
+      });
+    })();
+  </script>
+</body>
+</html>

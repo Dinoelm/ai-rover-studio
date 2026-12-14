@@ -1,0 +1,109 @@
+camera:
+  # Use "0" for local PC/USB webcam, or an IP Webcam URL such as "http://192.168.1.100:8080/video"
+  source: "0"
+  source2: ""
+  width: 640
+  height: 480
+  rotate: 0
+  flip_h: false
+  flip_v: false
+  rotate2: 0
+  flip_h2: false
+  flip_v2: false
+  reconnect_delay_sec: 1.5
+  paused: false
+  paused2: true
+
+vision:
+  model_path: models/yolo11n.pt
+  device: auto
+  imgsz: 320
+  conf_threshold: 0.4
+  custom_threshold: 0.62
+  ignore_classes: []
+  preferred_classes: []
+  qr_hold_sec: 0.4
+  yolo_every_n_frames: 1
+
+hardware:
+  enabled: true
+  driver: auto
+  mode: tank
+  port_left: 1
+  port_right: 2
+  invert_left: false
+  invert_right: true
+  swap_ports: false
+  max_power: 100
+  min_power: 22
+  ble_address: ''
+  scan_timeout_sec: 4.5
+  reconnect_delay_sec: 2.0
+  powered_up:
+    port_left: A
+    port_right: B
+    led_port: 50
+  spike_usb:
+    port: auto
+    port_left: A
+    port_right: B
+  ble_uart:
+    device_name: ''
+    ble_address: ''
+    tx_char_uuid: ''
+    drive_template: "M,{left},{right}\n"
+    stop_template: "S\n"
+    led_template: "L,{color}\n"
+  serial:
+    port: auto
+    baudrate: 115200
+    drive_template: "M,{left},{right}\n"
+    stop_template: "S\n"
+    led_template: "L,{color}\n"
+  wifi_http:
+    base_url: http://192.168.1.200:5000
+    drive_path: /drive?left={left}&right={right}
+    stop_path: /stop
+    led_path: /led?color={color}
+  rpi_gpio:
+    left_fwd: 17
+    left_rev: 27
+    left_ena: 12
+    right_fwd: 22
+    right_rev: 23
+    right_ena: 13
+    led_pins: null
+  robot2:
+    driver: none
+    mode: tank
+    invert_left: false
+    invert_right: true
+    swap_ports: false
+    ble_address: ''
+
+bridge:
+  host: 0.0.0.0
+  ws_port: 8765
+  ws_fallback_port: 8785
+  http_port: 8766
+  http_fallback_port: 8786
+  telemetry_hz: 15
+  stop_on_disconnect: true
+
+hud:
+  enabled: true
+  window_name: 'AI-Rover POV Telemetry (Q: Exit | SPACE: Stop | M: Demo)'
+  center_deadzone: 15
+
+demo:
+  enabled: false
+  track_classes:
+  - sports ball
+  - cat
+  - cup
+  base_speed: 50
+  turn_gain: 40
+  deadzone_x: 15
+  stop_size: 42
+  qr_speed: 55
+  qr_turbo_speed: 85
