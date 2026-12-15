@@ -70,6 +70,13 @@ You can mount **any smartphone** (Android or iPhone) on your rover as a wireless
 ./.venv/bin/python -m tools.test_gamepad
 ```
 
+### 5. Persistent User Data (Safe Updates & Reinstalls)
+Your trained **Teach AI** object models, recorded voices/sounds, captured photos, autosaved block projects, and hardware/camera settings are stored outside the repository folder in:
+- `~/.local/share/ai-rover-studio/` (`custom_ai/`, `photos/`, `projects/`)
+- `~/.config/ai-rover-studio/user_override.yaml`
+
+So even if you delete `~/ai-rover-studio` and re-clone from GitHub (`git clone ...`), all your trained models and settings stay safe!
+
 ---
 
 ## Project Structure

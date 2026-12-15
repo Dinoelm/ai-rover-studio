@@ -42,8 +42,9 @@ def sanitize_sound_name(raw: str) -> str:
 class SoundLibrary:
     """Manages recorded and uploaded custom sound files on disk."""
 
-    def __init__(self, project_root: Path) -> None:
-        self.sounds_dir = Path(project_root) / "custom_ai" / "sounds"
+    def __init__(self, project_root: Path, data_root: Optional[Path] = None) -> None:
+        base = Path(data_root) if data_root is not None else Path(project_root)
+        self.sounds_dir = base / "custom_ai" / "sounds"
         self.sounds_dir.mkdir(parents=True, exist_ok=True)
 
     def list_sounds(self) -> List[Dict[str, Any]]:

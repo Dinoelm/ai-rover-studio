@@ -70,12 +70,14 @@ class CustomAIEngine:
         project_root: Path,
         device: str = "auto",
         sim_threshold: float = 0.62,
+        data_root: Optional[Path] = None,
     ) -> None:
         self.project_root = Path(project_root)
         self.models_dir = self.project_root / "models"
         self.weights_path = self.models_dir / "mobilenet_v3_small.pth"
 
-        self.custom_dir = self.project_root / "custom_ai"
+        data_base = Path(data_root) if data_root is not None else self.project_root
+        self.custom_dir = data_base / "custom_ai"
         self.dataset_dir = self.custom_dir / "dataset"
         self.brain_path = self.custom_dir / "brain.npz"
         self.meta_path = self.custom_dir / "meta.json"

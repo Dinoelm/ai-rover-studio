@@ -56,8 +56,9 @@ ESPEAK_MAP: Dict[str, Tuple[str, int, int]] = {
 class RoverTTSEngine:
     """Synthesizes and caches character speech clips for AI-Rover Studio."""
 
-    def __init__(self, project_root: Path) -> None:
-        self.cache_dir = Path(project_root) / "custom_ai" / "tts_cache"
+    def __init__(self, project_root: Path, data_root: Optional[Path] = None) -> None:
+        base = Path(data_root) if data_root is not None else Path(project_root)
+        self.cache_dir = base / "custom_ai" / "tts_cache"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._espeak_bin = shutil.which("espeak-ng") or shutil.which("espeak")
 

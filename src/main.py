@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import re
+import shutil
 import signal
 import socket
 import sys
@@ -48,6 +49,35 @@ logger = logging.getLogger("rover.main")
 
 
 USER_OVERRIDE_CONFIG = Path.home() / ".config" / "ai-rover-studio" / "user_override.yaml"
+
+
+def resolve_user_data_root(project_root: Path) -> Path:
+    """Return persistent user data dir (~/.local/share/ai-rover-studio) and migrate legacy files once.
+
+    Storing trained Custom AI models, recorded voices, photos, and autosaved block programs
+    outside the Git checkout guarantees nothing is lost if the repo folder is deleted or reinstalled.
+    """
+    override = os.environ.get("AI_ROVER_DATA_DIR", "").strip()
+    data_root = Path(override).expanduser() if override else (Path.home() / ".local" / "share" / "ai-rover-studio")
+    data_root.mkdir(parents=True, exist_ok=True)
+
+    for sub in ("custom_ai", "photos", "projects"):
+        legacy_dir = Path(project_root) / sub
+        target_dir = data_root / sub
+        if not legacy_dir.is_dir():
+            continue
+        for item in legacy_dir.rglob("*"):
+            if not item.is_file() or item.name == ".gitkeep":
+                continue
+            rel = item.relative_to(legacy_dir)
+            dest = target_dir / rel
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    shutil.copy2(item, dest)
+                except OSError:
+                    pass
+    return data_root
 
 
 def _detect_lan_ip() -> str:
@@ -94,8 +124,21 @@ def load_config(path: Path) -> Dict[str, Any]:
 
 
 def _persist_yaml_sections(path: Path, patch: Dict[str, Any]) -> bool:
-    """Save mutable settings into config.yaml, with fallback to user_override.yaml if read-only."""
-    saved_primary = False
+    """Save mutable settings both locally (config.yaml) and persistently (~/.config/ai-rover-studio/)."""
+    saved_any = False
+    try:
+        USER_OVERRIDE_CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        prev = {}
+        if USER_OVERRIDE_CONFIG.exists():
+            with USER_OVERRIDE_CONFIG.open("r", encoding="utf-8") as fh:
+                prev = yaml.safe_load(fh) or {}
+        merged_u = _deep_merge(prev, patch)
+        with USER_OVERRIDE_CONFIG.open("w", encoding="utf-8") as fh:
+            yaml.safe_dump(merged_u, fh, sort_keys=False, allow_unicode=True)
+        saved_any = True
+    except Exception as exc:
+        logger.debug("Could not write persistent config %s: %s", USER_OVERRIDE_CONFIG, exc)
+
     try:
         cfg = {}
         if path.exists():
@@ -108,31 +151,10 @@ def _persist_yaml_sections(path: Path, patch: Dict[str, Any]) -> bool:
             os.chmod(path, 0o664)
         except OSError:
             pass
-        saved_primary = True
-        # Remove stale per-user override if primary config.yaml saved cleanly
-        if USER_OVERRIDE_CONFIG.exists():
-            try:
-                USER_OVERRIDE_CONFIG.unlink()
-            except OSError:
-                pass
+        saved_any = True
     except Exception as exc:
-        logger.warning("Could not write %s (%s) — saving to user override %s", path, exc, USER_OVERRIDE_CONFIG)
-
-    if not saved_primary:
-        try:
-            USER_OVERRIDE_CONFIG.parent.mkdir(parents=True, exist_ok=True)
-            prev = {}
-            if USER_OVERRIDE_CONFIG.exists():
-                with USER_OVERRIDE_CONFIG.open("r", encoding="utf-8") as fh:
-                    prev = yaml.safe_load(fh) or {}
-            merged_u = _deep_merge(prev, patch)
-            with USER_OVERRIDE_CONFIG.open("w", encoding="utf-8") as fh:
-                yaml.safe_dump(merged_u, fh, sort_keys=False, allow_unicode=True)
-            return True
-        except Exception as exc2:
-            logger.warning("Could not write fallback config %s: %s", USER_OVERRIDE_CONFIG, exc2)
-            return False
-    return True
+        logger.debug("Could not write %s (%s)", path, exc)
+    return saved_any
 
 
 def save_camera_settings_to_yaml(
@@ -290,11 +312,13 @@ class RoverApp:
         if not model_path.is_absolute():
             model_path = PROJECT_ROOT / model_path
 
+        self.data_root = resolve_user_data_root(PROJECT_ROOT)
         vis_device = str(args.device if args.device else vis_cfg.get("device", "auto"))
         self.custom_ai = CustomAIEngine(
             project_root=PROJECT_ROOT,
             device=vis_device,
             sim_threshold=float(vis_cfg.get("custom_threshold", 0.62)),
+            data_root=self.data_root,
         )
 
         self.vision = VisionEngine(
@@ -315,12 +339,16 @@ class RoverApp:
         self._gamepad_target: str = "all"
         self._led_cycle = ["green", "blue", "yellow", "red", "purple", "white"]
         self._led_cycle_idx = 0
-        self.tts = RoverTTSEngine(PROJECT_ROOT)
-        self.sounds = SoundLibrary(PROJECT_ROOT)
-        photos_rel = str(cam_cfg.get("photos_dir", "photos")).strip() or "photos"
-        self.photos_dir = Path(photos_rel) if Path(photos_rel).is_absolute() else (PROJECT_ROOT / photos_rel)
+        self.tts = RoverTTSEngine(PROJECT_ROOT, data_root=self.data_root)
+        self.sounds = SoundLibrary(PROJECT_ROOT, data_root=self.data_root)
+        photos_cfg = str(cam_cfg.get("photos_dir", "")).strip()
+        self.photos_dir = (
+            Path(photos_cfg)
+            if (photos_cfg and Path(photos_cfg).is_absolute())
+            else (self.data_root / (photos_cfg or "photos"))
+        )
         self.photos_dir.mkdir(parents=True, exist_ok=True)
-        self.projects_dir = PROJECT_ROOT / "projects"
+        self.projects_dir = self.data_root / "projects"
         self.projects_dir.mkdir(parents=True, exist_ok=True)
         self.autosave_path = self.projects_dir / "autosave.json"
         self._last_photo_ts: Dict[str, float] = {}

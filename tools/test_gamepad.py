@@ -292,8 +292,54 @@ def test_wedo_attached_io_formats() -> None:
     import yaml
 
     cfg_path = PROJECT_ROOT / "config.yaml"
+    if not cfg_path.exists():
+        cfg_path = PROJECT_ROOT / "config.example.yaml"
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
     assert int(cfg["hardware"]["max_power"]) == 100, cfg["hardware"]["max_power"]
+
+
+def test_persistent_user_data_migration() -> None:
+    import tempfile
+    from src.custom_ai import CustomAIEngine
+    from src.main import resolve_user_data_root
+    from src.sound_library import SoundLibrary
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_p = Path(tmp)
+        repo_dir = tmp_p / "repo"
+        data_dir = tmp_p / "persistent_data"
+        (repo_dir / "custom_ai" / "dataset" / "my_cat").mkdir(parents=True)
+        (repo_dir / "custom_ai" / "sounds").mkdir(parents=True)
+        (repo_dir / "photos").mkdir(parents=True)
+        (repo_dir / "projects").mkdir(parents=True)
+        (repo_dir / "custom_ai" / "dataset" / "my_cat" / "01.jpg").write_bytes(b"img")
+        (repo_dir / "custom_ai" / "sounds" / "meow.wav").write_bytes(b"RIFF")
+        (repo_dir / "photos" / "snap.jpg").write_bytes(b"jpg")
+        (repo_dir / "projects" / "autosave.json").write_text("{}", encoding="utf-8")
+
+        old_env = os.environ.get("AI_ROVER_DATA_DIR")
+        os.environ["AI_ROVER_DATA_DIR"] = str(data_dir)
+        try:
+            resolved = resolve_user_data_root(repo_dir)
+            assert resolved == data_dir
+            assert (data_dir / "custom_ai" / "dataset" / "my_cat" / "01.jpg").exists()
+            assert (data_dir / "custom_ai" / "sounds" / "meow.wav").exists()
+            assert (data_dir / "photos" / "snap.jpg").exists()
+            assert (data_dir / "projects" / "autosave.json").exists()
+
+            # Verify fresh re-cloned repo (without user files) still sees persisted sounds & datasets!
+            fresh_repo = tmp_p / "fresh_repo"
+            fresh_repo.mkdir()
+            resolved2 = resolve_user_data_root(fresh_repo)
+            ai = CustomAIEngine(fresh_repo, device="cpu", data_root=resolved2)
+            snd = SoundLibrary(fresh_repo, data_root=resolved2)
+            assert (ai.dataset_dir / "my_cat" / "01.jpg").exists()
+            assert "meow" in snd.sound_names(), snd.sound_names()
+        finally:
+            if old_env is None:
+                os.environ.pop("AI_ROVER_DATA_DIR", None)
+            else:
+                os.environ["AI_ROVER_DATA_DIR"] = old_env
 
 
 def main() -> int:
@@ -301,7 +347,8 @@ def main() -> int:
     test_all_drive_and_speed_commands()
     asyncio.run(test_hardware_full_power_and_rate())
     test_wedo_attached_io_formats()
-    print("[PASS] All gamepad commands, RT/RB 100% turbo, hardware scaling, and WeDo Attached I/O tests passed.")
+    test_persistent_user_data_migration()
+    print("[PASS] All gamepad commands, RT/RB 100% turbo, hardware scaling, WeDo I/O, and persistent data tests passed.")
     return 0
 
 
