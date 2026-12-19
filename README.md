@@ -1,6 +1,6 @@
 # AI-Rover Studio
 
-An offline-ready, STEM-friendly AI robotics platform for **Ubuntu Linux**. Turn a smartphone into a Wi-Fi POV camera, run real-time **YOLO11n + QR + Teachable Custom AI** on your PC, and control **LEGO® WeDo 2.0** (genuine or compatible BLE hubs), **LEGO® Powered Up / SPIKE™**, **Arduino / ESP32**, **Raspberry Pi**, or an **Xbox 360 / USB Gamepad** using a visual Scratch-style block editor.
+An offline-ready, STEM-friendly AI robotics platform for **Linux**. Turn a smartphone into a Wi-Fi POV camera, run real-time **YOLO11n + QR + Teachable Custom AI** on your PC, and control **LEGO® WeDo 2.0** (genuine or compatible BLE hubs), **LEGO® Powered Up / SPIKE™**, **Arduino / ESP32**, **Raspberry Pi**, or an **Xbox 360 / USB Gamepad** using a visual Scratch-style block editor.
 
 > **Independent Open-Source Project:** AI-Rover Studio is built from scratch as an educational robotics tool. It is **not affiliated with, sponsored by, or endorsed by The LEGO Group**. *LEGO®*, *WeDo®*, *SPIKE™*, and *Powered Up* are trademarks of The LEGO Group.
 
@@ -29,7 +29,7 @@ An offline-ready, STEM-friendly AI robotics platform for **Ubuntu Linux**. Turn 
 
 ---
 
-## Quick Start (Ubuntu Linux)
+## Quick Start (Linux)
 
 ### 1. Clone & install dependencies
 ```bash
@@ -39,6 +39,7 @@ cd ai-rover-studio
 # Optional (NVIDIA GPU acceleration only, ~3.5 GB):
 # ./install.sh --cuda
 ```
+`install.sh` is written for Debian-based distributions (`apt`). On other distributions, install the same system packages with your own package manager.
 
 ### 2. Run AI-Rover Studio
 ```bash
@@ -56,7 +57,7 @@ For simulator-only testing without physical hardware:
 You can mount **any smartphone** (Android or iPhone) on your rover as a wireless Wi-Fi POV camera, or use a USB/laptop webcam. Click **Cameras** inside AI-Rover Studio (or edit `config.yaml`) and paste the stream source:
 
 - **Android — IP Webcam (Google Play, Recommended) or DroidCam:**
-  1. Connect the phone to the same Wi-Fi network as your Ubuntu PC.
+  1. Connect the phone to the same Wi-Fi network as your Linux PC.
   2. Open **IP Webcam** → set video resolution to **640×480** (for lowest latency) → tap **Start server**.
   3. Enter the shown IP & port (e.g. `192.168.1.105:8080` or `http://192.168.1.105:8080/video`) as **Camera 1** in Studio.
 - **iPhone / iPad (iOS) — IP Camera Lite or DroidCam (App Store):**
@@ -85,7 +86,7 @@ So even if you delete `~/ai-rover-studio` and re-clone from GitHub (`git clone .
 ai-rover-studio/
 ├── config.example.yaml      # Default template copied to config.yaml on first run
 ├── config.yaml              # Local machine camera IPs, hardware & port config (gitignored)
-├── install.sh               # Ubuntu setup (.venv, bluez, models, PyTorch CPU/CUDA)
+├── install.sh               # Setup script (.venv, bluez, models, PyTorch CPU/CUDA)
 ├── start.sh                 # One-command launcher
 ├── requirements.txt         # Python dependencies
 ├── src/
