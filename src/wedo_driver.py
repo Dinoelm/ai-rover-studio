@@ -1,7 +1,7 @@
 """Asynchronous BLE driver for LEGO WeDo 2.0 SmartHub powered by bleak.
 
 Features:
-  - Auto-discovery by advertised WeDo 2.0 BLE Service UUID (no Ubuntu OS pairing needed)
+  - Auto-discovery by advertised WeDo 2.0 BLE Service UUID (no OS pairing needed)
   - Supports two chassis modes:
       * "tank"        — 2 motors (Port A = left, Port B = right)
       * "single_diff" — 1 motor on Port A (forward = straight, reverse = turn via differential/ratchet)

@@ -1,6 +1,6 @@
 """Main entry point for the AI-Rover on LEGO WeDo 2.0 software stack.
 
-Threading architecture (deadlock-free on Ubuntu/GTK/Qt):
+Threading architecture (deadlock-free on Linux/GTK/Qt):
   - Main thread: computer vision loop (YOLO11n + QR), OpenCV HUD rendering, keyboard input.
   - VideoGrabber thread: continuous MJPEG capture with frame-buffer flushing.
   - Background asyncio thread: LEGO WeDo 2.0 BLE driver (bleak) + TurboWarp WebSocket/HTTP bridge.

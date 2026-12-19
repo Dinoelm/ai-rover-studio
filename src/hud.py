@@ -237,14 +237,14 @@ def render_hud(
     compact = w < 560
 
     if not state.wedo_enabled:
-        wedo_str = "WEDO: SIM"
+        wedo_str = "HUB: SIM"
         wedo_col = (200, 190, 90)
     elif state.wedo_connected:
         bat = f" {state.battery}%" if state.battery is not None else ""
-        wedo_str = f"WEDO: OK{bat}"
+        wedo_str = f"HUB: OK{bat}"
         wedo_col = (70, 240, 100)
     else:
-        wedo_str = "WEDO: SCAN" if compact else "WEDO: SCANNING..."
+        wedo_str = "HUB: SCAN" if compact else "HUB: SCANNING..."
         wedo_col = (70, 180, 255)
 
     cv2.putText(canvas, wedo_str, (10, 27), cv2.FONT_HERSHEY_SIMPLEX, 0.48 if compact else 0.56, wedo_col, 2, cv2.LINE_AA)

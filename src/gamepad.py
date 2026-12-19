@@ -1,7 +1,7 @@
 """Zero-dependency Linux Gamepad / Joystick driver (/dev/input/js*).
 
 Supports Microsoft Xbox 360 Wireless Receiver (xpad), Xbox One/Series, PlayStation,
-Logitech F310/F710, and generic USB/Bluetooth gamepads out of the box on Ubuntu —
+Logitech F310/F710, and generic USB/Bluetooth gamepads out of the box on Linux —
 with hot-plugging, analog deadzone filtering, arcade-tank motor mixing, and
 button edge events for AI-Rover Studio and Scratch blocks.
 """

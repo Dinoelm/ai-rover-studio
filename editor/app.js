@@ -495,7 +495,7 @@
     const key = String(name || 'beep').trim();
     if (!key) return;
 
-    // Relay sound to Huawei Phone Speaker if output route is 'phone' or 'both'
+    // Relay sound to Phone Speaker if output route is 'phone' or 'both'
     if (audioRoute === 'phone' || audioRoute === 'both') {
       sendCommand({ cmd: 'speaker_relay', payload: { type: 'speaker_play_sound', sound: key } });
       if (audioRoute === 'phone') return;
@@ -855,7 +855,7 @@
     }
     const mySeq = ++speakSeq;
 
-    // Relay speech to Huawei Phone Speaker if output route is 'phone' or 'both'
+    // Relay speech to Phone Speaker if output route is 'phone' or 'both'
     if (audioRoute === 'phone' || audioRoute === 'both') {
       sendCommand({ cmd: 'speaker_relay', payload: { type: 'speaker_say', voice: voiceId, text: msg } });
       if (audioRoute === 'phone') return;
@@ -3380,7 +3380,7 @@
         elSoundStatus.textContent = `Deleted "${name}".`;
       }
     });
-    // Sound Output Route + Walkie-Talkie live PC Mic -> Huawei Phone Speaker
+    // Sound Output Route + Walkie-Talkie live PC Mic -> Phone Speaker
     if (elSelAudioRoute) {
       elSelAudioRoute.addEventListener('change', () => {
         audioRoute = elSelAudioRoute.value;
@@ -3388,7 +3388,7 @@
         if (elWalkieStatus) {
           elWalkieStatus.textContent =
             audioRoute === 'phone'
-              ? 'Sounds & speech now play ONLY on the Huawei Phone Speaker!'
+              ? 'Sounds & speech now play ONLY on the Phone Speaker!'
               : audioRoute === 'both'
                 ? 'Sounds & speech play on BOTH PC + Phone Speaker!'
                 : 'Sounds & speech play on PC Speakers.';
@@ -3437,7 +3437,7 @@
           elBtnWalkieTalk.classList.add('talking');
           elBtnWalkieTalk.innerHTML = `${uiIcon('rec')} LIVE ON AIR (Click Stop)`;
         }
-        if (elWalkieStatus) elWalkieStatus.textContent = 'Streaming your live voice to Huawei Phone Speaker...';
+        if (elWalkieStatus) elWalkieStatus.textContent = 'Streaming your live voice to Phone Speaker...';
 
         const actualRate = walkieCtx.sampleRate || 16000;
         walkieProc.onaudioprocess = (ev) => {
@@ -3527,7 +3527,7 @@
             lastHubPortsKey = '';
             renderHubPortsStrip(telemetry.sensors);
             playSynthSound('beep');
-            setBanner('Re-scanned LEGO WeDo hub ports (P1 / P2)!', '');
+            setBanner('Re-scanned hub ports (P1 / P2)!', '');
           }
         } catch (_err) {}
         elBtnRediscoverPorts.disabled = false;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency Wi-Fi Rover Server for Raspberry Pi (Zero 2W / Pi 3 / Pi 4 / Pi 5).
 
-Run this script on your Raspberry Pi rover so AI-Rover Studio on your Ubuntu PC can
+Run this script on your Raspberry Pi rover so AI-Rover Studio on your Linux PC can
 drive it over Wi-Fi using the built-in `wifi_http` driver!
 
 Wiring (default BCM pins for L298N / TB6612FNG):

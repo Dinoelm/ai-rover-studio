@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# install.sh — Turnkey setup for AI-Rover Studio (Ubuntu)
+# install.sh — Turnkey setup for AI-Rover Studio (Debian-based Linux, apt)
 #
 # Usage:
 #   ./install.sh                   — install lightweight CPU-only PyTorch (~200 MB, fast, no CUDA bloat)
@@ -39,14 +39,14 @@ for arg in "$@"; do
 done
 
 echo "============================================================"
-echo "  AI-Rover LEGO WeDo 2.0 — Environment Setup (Ubuntu)"
+echo "  AI-Rover Studio — Environment Setup (Linux)"
 echo "  Project directory: ${PROJECT_DIR}"
 echo "  PyTorch target:    ${TORCH_MODE^^}"
 echo "============================================================"
 
 # 1. Check system packages (python3, venv, bluez, OpenCV runtime libs)
 echo ""
-echo "[1/5] Checking Ubuntu system dependencies..."
+echo "[1/5] Checking system dependencies (apt)..."
 
 # Prefer Python 3.12 / 3.11 / 3.13 (stable prebuilt wheels for PyTorch/Ultralytics/OpenCV),
 # otherwise fall back to default python3

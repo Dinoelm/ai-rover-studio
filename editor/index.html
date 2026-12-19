@@ -262,7 +262,7 @@
       <!-- Live AI Vision Sensors + WeDo Hardware Sensors + AI X-Ray -->
       <section class="card telemetry-card">
         <div class="card-header">
-          <h2 id="sensors-title">AI &amp; WeDo Sensors</h2>
+          <h2 id="sensors-title">AI &amp; Hub Sensors</h2>
           <div class="cam-header-controls">
             <button id="btn-hub-beep" class="btn-cam-gear" type="button" title="Test LEGO WeDo 2.0 physical hub piezo buzzer"><svg class="ui-ico" aria-hidden="true"><use href="#ico-volume"></use></svg> Beep</button>
             <span id="motors-label" class="motors-badge">A: 0% &nbsp;|&nbsp; B: 0%</span>
@@ -298,11 +298,11 @@
         <!-- Live WeDo 2.0 Hardware Sensors (Distance, Tilt, Hub Button) + Center Color Sensor -->
         <div class="wedo-sensor-strip">
           <div class="mini-sensor" title="LEGO WeDo 2.0 Infrared Distance/Motion Sensor (0=close, 10=far)">
-            <span class="mini-s-lbl">WEDO DIST</span>
+            <span class="mini-s-lbl">DISTANCE</span>
             <strong id="val-wedo-dist" class="mini-s-val">—</strong>
           </div>
           <div class="mini-sensor" title="LEGO WeDo 2.0 Tilt Sensor direction & angle">
-            <span class="mini-s-lbl">WEDO TILT</span>
+            <span class="mini-s-lbl">TILT</span>
             <strong id="val-wedo-tilt" class="mini-s-val">flat</strong>
           </div>
           <div class="mini-sensor" title="Detected color at camera crosshair or hardware Color Sensor">
@@ -638,7 +638,7 @@
           <div class="speaker-relay-top">
             <div>
               <strong><svg class="ui-ico" aria-hidden="true"><use href="#ico-phone"></use></svg> Robot Phone Speaker &amp; Walkie-Talkie</strong>
-              <div class="speaker-sub">Play rover sounds/TTS or talk live through the Huawei phone mounted on your robot!</div>
+              <div class="speaker-sub">Play rover sounds/TTS or talk live through the phone mounted on your robot!</div>
             </div>
             <span id="speaker-conn-pill" class="gp-conn-pill">0 Phones</span>
           </div>
@@ -659,7 +659,7 @@
           <div id="speaker-qr-wrap" class="speaker-qr-row">
             <img id="speaker-qr-img" src="/api/speaker/qr.png" alt="Scan QR to open Phone Speaker" width="84" height="84" />
             <div class="speaker-qr-meta">
-              <div>Scan on Huawei phone (same Wi-Fi): <code id="speaker-url-text">Loading...</code></div>
+              <div>Scan on the rover phone (same Wi-Fi): <code id="speaker-url-text">Loading...</code></div>
               <div id="walkie-status" class="teach-status">Tip: Tap "Enable Robot Speaker" on the phone once, then pick Phone/Both!</div>
             </div>
           </div>
@@ -736,7 +736,7 @@
       <div class="modal-header">
         <div>
           <h2 id="cam-title"><svg class="ui-ico" aria-hidden="true"><use href="#ico-gear"></use></svg> Camera Setup (1 or 2 Cameras)</h2>
-          <p class="modal-sub">Enter an IP Webcam address (e.g. <code>192.168.1.125:8080</code>) or <code>0</code> for your PC webcam. Saved automatically to <code>config.yaml</code>!</p>
+          <p class="modal-sub">Enter an IP Webcam address (e.g. <code>192.168.0.42:8080</code>) or <code>0</code> for your PC webcam. Saved automatically to <code>config.yaml</code>!</p>
         </div>
         <button id="btn-close-cam" class="btn btn-light" type="button">Done &times;</button>
       </div>
@@ -745,7 +745,7 @@
         <div class="cam-config-row">
           <label for="input-cam1"><strong>Camera 1 (Primary)</strong></label>
           <div class="cam-input-group">
-            <input id="input-cam1" type="text" placeholder="192.168.1.125:8080 or 0" />
+            <input id="input-cam1" type="text" placeholder="192.168.0.42:8080 or 0" />
             <button id="btn-cam1-webcam" class="btn btn-light" type="button">PC Webcam (0)</button>
           </div>
           <div class="cam-orient-row">
@@ -774,7 +774,7 @@
         </div>
 
         <div class="teach-footer">
-          <div id="cam-status" class="teach-status">Tip: Try Cam 1 = Huawei phone and Cam 2 = PC Webcam (0) for instant Dual-Cam games!</div>
+          <div id="cam-status" class="teach-status">Tip: Try Cam 1 = rover phone and Cam 2 = PC Webcam (0) for instant Dual-Cam games!</div>
           <button class="btn btn-primary" type="submit">Save &amp; Connect</button>
         </div>
       </form>

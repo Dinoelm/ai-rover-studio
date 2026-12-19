@@ -61,7 +61,7 @@ hardware:
     stop_template: "S\n"
     led_template: "L,{color}\n"
   wifi_http:
-    base_url: http://192.168.1.200:5000
+    base_url: http://raspberrypi.local:5000
     drive_path: /drive?left={left}&right={right}
     stop_path: /stop
     led_path: /led?color={color}

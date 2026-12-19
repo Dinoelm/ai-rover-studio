@@ -1,4 +1,4 @@
-"""Threaded video capture from IP Webcam (Huawei LYA-L29) or a local webcam,
+"""Threaded video capture from IP Webcam (Android or iPhone) or a local webcam,
 with OpenCV buffer flushing (zero lag) and automatic reconnection."""
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ class VideoGrabber:
             return ""
         if s.isdigit():
             return int(s)
-        # User-friendly shortcut: "192.168.1.125:8080" or "192.168.1.125" -> full IP Webcam URL
+        # User-friendly shortcut: "192.168.0.42:8080" or "192.168.0.42" -> full IP Webcam URL
         if not s.startswith(("http://", "https://", "rtsp://", "/")):
             if ":" not in s:
                 s = f"{s}:8080"

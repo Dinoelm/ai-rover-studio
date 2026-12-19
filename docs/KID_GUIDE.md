@@ -4,9 +4,9 @@ Welcome, engineer! Your AI-Rover can see the world through an onboard smartphone
 
 ---
 
-## 1. Mounting the Huawei Mate 20 Pro on Your LEGO Chassis
+## 1. Mounting the Phone on Your Chassis
 
-The Huawei Mate 20 Pro weighs ~190 g, which is heavy for a LEGO WeDo 2.0 drivetrain — good mechanical balance makes a huge difference:
+A typical smartphone weighs 170-220 g, which is heavy for a LEGO WeDo 2.0 drivetrain — good mechanical balance makes a huge difference:
 
 1. **Keep the center of gravity directly over the drive axle (or center of the wheelbase).** If the phone hangs too far forward, the rover will nose-dive when stopping.
 2. **Camera tilt:** Mount the phone nearly upright with a slight forward tilt (~5°) so it sees both the floor ahead (balls, pets) and road QR signs.
@@ -17,24 +17,25 @@ The Huawei Mate 20 Pro weighs ~190 g, which is heavy for a LEGO WeDo 2.0 drivetr
 
 ---
 
-## 2. Setting Up the "Eyes" (IP Webcam on Huawei EMUI 12)
+## 2. Setting Up the "Eyes" (IP Webcam on Android)
 
-1. Connect your **Huawei Mate 20 Pro** and your **Ubuntu PC** to the **same Wi-Fi network**.
+1. Connect the **phone** and your **Linux PC** to the **same Wi-Fi network**.
 2. Open the **IP Webcam** app on the phone.
 3. Go to **Video preferences**:
    - **Video resolution:** `640x480` (sweet spot for ultra-low lag and fast AI detection).
    - **Video quality:** `65`–`75`.
    - **Orientation:** `Landscape` (if mounted horizontally).
    - **FPS limit:** `20` or `25` (smooth telemetry while keeping the phone cool).
-4. **Important for Huawei EMUI 12 (stop EMUI from killing the camera stream):**
-   - Open phone **Settings -> Battery -> App launch -> IP Webcam**: turn OFF *Manage automatically* and keep all 3 toggles ON (*Auto-launch*, *Secondary launch*, *Run in background*).
+4. **Important: stop the phone's battery saver from killing the camera stream.**
+   - On Huawei phones (EMUI) open **Settings -> Battery -> App launch -> IP Webcam**: turn OFF *Manage automatically* and keep all 3 toggles ON (*Auto-launch*, *Secondary launch*, *Run in background*).
+   - On other brands (Xiaomi, Samsung, Oppo and others) find the battery optimisation setting for IP Webcam and turn it off.
    - Inside IP Webcam, enable **Keep screen awake** (or use *Actions -> Dim screen* to save battery while streaming).
 5. Scroll to the very bottom of IP Webcam's main screen and tap **Start server**.
-6. Look at the bottom of the camera preview — you will see an IP address such as `http://192.168.1.45:8080`.
-7. Open `config.yaml` on your Ubuntu PC and set that URL with `/video` at the end:
+6. Look at the bottom of the camera preview — you will see an IP address such as `http://192.168.0.42:8080`.
+7. Open `config.yaml` on your PC and set that URL with `/video` at the end:
    ```yaml
    camera:
-     source: "http://192.168.1.45:8080/video"
+     source: "http://192.168.0.42:8080/video"
    ```
    *(Tip: if testing over a USB cable with `adb forward tcp:8080 tcp:8080`, set `source: "http://127.0.0.1:8080/video"`.)*
 

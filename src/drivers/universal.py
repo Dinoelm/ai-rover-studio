@@ -486,7 +486,7 @@ class WifiHttpDriver(RoverHardwareDriver):
     def __init__(self, cfg: Dict[str, Any]) -> None:
         super().__init__(cfg)
         w_cfg = cfg.get("wifi_http", {})
-        self.base_url = str(w_cfg.get("base_url", "http://192.168.1.200")).rstrip("/")
+        self.base_url = str(w_cfg.get("base_url", "http://raspberrypi.local:5000")).rstrip("/")
         self.drive_path = str(w_cfg.get("drive_path", "/drive?left={left}&right={right}"))
         self.stop_path = str(w_cfg.get("stop_path", "/stop"))
         self.led_path = str(w_cfg.get("led_path", "/led?color={color}"))
